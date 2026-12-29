@@ -1,0 +1,774 @@
+{
+  "catalog_clips": 129514,
+  "eval_env": "MuJoCo-Warp scON",
+  "zero_fail_sec": 83.82,
+  "equal_time_sec": 85.4,
+  "full_time_sec": 919.4,
+  "series": [
+    {
+      "name_en": "MimicDuo (Ours)",
+      "name_zh": "MimicDuo（本文）",
+      "color": "#305F91",
+      "ours": true,
+      "gpu": "RTX 5090",
+      "id": "standard",
+      "points": [
+        {
+          "sec": 13.44,
+          "n": 3,
+          "iter": 600,
+          "ret": 0.9119,
+          "fails": 476.3,
+          "fails_seeds": [
+            343,
+            735,
+            351
+          ],
+          "mpjpe": 31.8,
+          "gmpjpe": 241.58,
+          "sc": 0.54
+        },
+        {
+          "sec": 22.06,
+          "n": 3,
+          "iter": 1200,
+          "ret": 0.9351,
+          "fails": 114.7,
+          "fails_seeds": [
+            107,
+            131,
+            106
+          ],
+          "mpjpe": 27.5,
+          "gmpjpe": 169.17,
+          "sc": 0.5
+        },
+        {
+          "sec": 30.75,
+          "n": 3,
+          "iter": 1800,
+          "ret": 0.9455,
+          "fails": 92.0,
+          "fails_seeds": [
+            99,
+            94,
+            83
+          ],
+          "mpjpe": 24.49,
+          "gmpjpe": 131.67,
+          "sc": 0.5
+        },
+        {
+          "sec": 42.91,
+          "n": 3,
+          "iter": 2400,
+          "ret": 0.9588,
+          "fails": 32.7,
+          "fails_seeds": [
+            30,
+            36,
+            32
+          ],
+          "mpjpe": 20.5,
+          "gmpjpe": 89.78,
+          "sc": 0.35
+        },
+        {
+          "sec": 58.28,
+          "n": 3,
+          "iter": 3000,
+          "ret": 0.9631,
+          "fails": 6.7,
+          "fails_seeds": [
+            5,
+            14,
+            1
+          ],
+          "mpjpe": 19.16,
+          "gmpjpe": 77.97,
+          "sc": 0.32
+        },
+        {
+          "sec": 72.88,
+          "n": 3,
+          "iter": 3500,
+          "ret": 0.9648,
+          "fails": 2.3,
+          "fails_seeds": [
+            2,
+            5,
+            0
+          ],
+          "mpjpe": 18.7,
+          "gmpjpe": 72.49,
+          "sc": 0.32
+        },
+        {
+          "sec": 85.4,
+          "n": 3,
+          "iter": 4000,
+          "ret": 0.9663,
+          "fails": 0.7,
+          "fails_seeds": [
+            1,
+            0,
+            1
+          ],
+          "mpjpe": 17.99,
+          "gmpjpe": 67.63,
+          "sc": 0.32
+        },
+        {
+          "sec": 103.82,
+          "n": 3,
+          "iter": 4700,
+          "ret": 0.9675,
+          "fails": 0.7,
+          "fails_seeds": [
+            0,
+            0,
+            2
+          ],
+          "mpjpe": 17.55,
+          "gmpjpe": 64.82,
+          "sc": 0.32
+        },
+        {
+          "sec": 154.55,
+          "n": 3,
+          "iter": 6500,
+          "ret": 0.969,
+          "fails": 0.3,
+          "fails_seeds": [
+            0,
+            1,
+            0
+          ],
+          "mpjpe": 17.03,
+          "gmpjpe": 60.75,
+          "sc": 0.32
+        },
+        {
+          "sec": 382.23,
+          "n": 3,
+          "iter": 15000,
+          "ret": 0.9712,
+          "fails": 0.0,
+          "fails_seeds": [
+            0,
+            0,
+            0
+          ],
+          "mpjpe": 16.38,
+          "gmpjpe": 54.2,
+          "sc": 0.3
+        },
+        {
+          "sec": 650.91,
+          "n": 3,
+          "iter": 25000,
+          "ret": 0.9723,
+          "fails": 0.3,
+          "fails_seeds": [
+            1,
+            0,
+            0
+          ],
+          "mpjpe": 16.18,
+          "gmpjpe": 51.22,
+          "sc": 0.3
+        },
+        {
+          "sec": 919.42,
+          "n": 3,
+          "iter": 35000,
+          "ret": 0.9728,
+          "fails": 0.0,
+          "fails_seeds": [
+            0,
+            0,
+            0
+          ],
+          "mpjpe": 16.03,
+          "gmpjpe": 49.5,
+          "sc": 0.29
+        }
+      ]
+    },
+    {
+      "name_en": "XMimic-v6",
+      "name_zh": "XMimic-v6",
+      "color": "#C05621",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "xmv6",
+      "points": [
+        {
+          "sec": 20.67,
+          "n": 1,
+          "iter": 150,
+          "ret": 0.8883,
+          "fails": 544.0,
+          "fails_seeds": [
+            544
+          ],
+          "mpjpe": 35.51,
+          "gmpjpe": 315.06,
+          "sc": 0.64
+        },
+        {
+          "sec": 29.52,
+          "n": 1,
+          "iter": 300,
+          "ret": 0.9412,
+          "fails": 126.0,
+          "fails_seeds": [
+            126
+          ],
+          "mpjpe": 25.21,
+          "gmpjpe": 152.73,
+          "sc": 0.59
+        },
+        {
+          "sec": 38.29,
+          "n": 1,
+          "iter": 450,
+          "ret": 0.9517,
+          "fails": 67.0,
+          "fails_seeds": [
+            67
+          ],
+          "mpjpe": 22.59,
+          "gmpjpe": 116.65,
+          "sc": 0.54
+        },
+        {
+          "sec": 47.07,
+          "n": 1,
+          "iter": 600,
+          "ret": 0.9569,
+          "fails": 31.0,
+          "fails_seeds": [
+            31
+          ],
+          "mpjpe": 20.91,
+          "gmpjpe": 100.54,
+          "sc": 0.46
+        },
+        {
+          "sec": 56.54,
+          "n": 1,
+          "iter": 750,
+          "ret": 0.962,
+          "fails": 24.0,
+          "fails_seeds": [
+            24
+          ],
+          "mpjpe": 19.17,
+          "gmpjpe": 85.8,
+          "sc": 0.39
+        },
+        {
+          "sec": 70.14,
+          "n": 1,
+          "iter": 900,
+          "ret": 0.9641,
+          "fails": 12.0,
+          "fails_seeds": [
+            12
+          ],
+          "mpjpe": 18.56,
+          "gmpjpe": 78.1,
+          "sc": 0.35
+        },
+        {
+          "sec": 79.58,
+          "n": 1,
+          "iter": 1050,
+          "ret": 0.9654,
+          "fails": 1.0,
+          "fails_seeds": [
+            1
+          ],
+          "mpjpe": 17.99,
+          "gmpjpe": 73.7,
+          "sc": 0.34
+        },
+        {
+          "sec": 85.72,
+          "n": 3,
+          "iter": 1150,
+          "ret": 0.9656,
+          "fails": 1.7,
+          "fails_seeds": [
+            0,
+            4,
+            1
+          ],
+          "mpjpe": 17.82,
+          "gmpjpe": 71.27,
+          "sc": 0.35
+        }
+      ]
+    },
+    {
+      "name_en": "MimicNow",
+      "name_zh": "MimicNow",
+      "color": "#2E7D5B",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "now",
+      "points": [
+        {
+          "sec": 300.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9168,
+          "fails": 340.0,
+          "fails_seeds": [
+            267,
+            318,
+            435
+          ],
+          "mpjpe": 28.57,
+          "gmpjpe": 177.19,
+          "sc": 0.52
+        },
+        {
+          "sec": 600.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9411,
+          "fails": 17.0,
+          "fails_seeds": [
+            20,
+            15,
+            16
+          ],
+          "mpjpe": 24.57,
+          "gmpjpe": 123.61,
+          "sc": 0.42
+        },
+        {
+          "sec": 892.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.951,
+          "fails": 1.3,
+          "fails_seeds": [
+            2,
+            0,
+            2
+          ],
+          "mpjpe": 24.05,
+          "gmpjpe": 88.91,
+          "sc": 0.39
+        },
+        {
+          "sec": 957.25,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9521,
+          "fails": 1.3,
+          "fails_seeds": [
+            0,
+            1,
+            3
+          ],
+          "mpjpe": 24.01,
+          "gmpjpe": 84.9,
+          "sc": 0.39
+        }
+      ]
+    },
+    {
+      "name_en": "XMimic-v4",
+      "name_zh": "XMimic-v4",
+      "color": "#8E5EA2",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "best",
+      "points": [
+        {
+          "sec": 369.6,
+          "n": 2,
+          "iter": null,
+          "ret": 0.9543,
+          "fails": 128.0,
+          "fails_seeds": [
+            116,
+            140
+          ],
+          "mpjpe": 18.67,
+          "gmpjpe": 92.74,
+          "sc": 12.35
+        },
+        {
+          "sec": 669.6,
+          "n": 2,
+          "iter": null,
+          "ret": 0.9621,
+          "fails": 67.0,
+          "fails_seeds": [
+            56,
+            78
+          ],
+          "mpjpe": 16.65,
+          "gmpjpe": 78.49,
+          "sc": 12.14
+        },
+        {
+          "sec": 969.6,
+          "n": 2,
+          "iter": null,
+          "ret": 0.9662,
+          "fails": 49.5,
+          "fails_seeds": [
+            41,
+            58
+          ],
+          "mpjpe": 15.8,
+          "gmpjpe": 70.95,
+          "sc": 11.95
+        }
+      ]
+    },
+    {
+      "name_en": "BlinkMimic 2",
+      "name_zh": "BlinkMimic 2",
+      "color": "#B7791F",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "blink",
+      "points": [
+        {
+          "sec": 340.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9127,
+          "fails": 404.3,
+          "fails_seeds": [
+            331,
+            397,
+            485
+          ],
+          "mpjpe": 27.38,
+          "gmpjpe": 164.15,
+          "sc": 21.9
+        },
+        {
+          "sec": 640.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9337,
+          "fails": 206.3,
+          "fails_seeds": [
+            157,
+            227,
+            235
+          ],
+          "mpjpe": 23.51,
+          "gmpjpe": 116.4,
+          "sc": 13.52
+        },
+        {
+          "sec": 832.8,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9401,
+          "fails": 114.0,
+          "fails_seeds": [
+            64,
+            131,
+            147
+          ],
+          "mpjpe": 21.79,
+          "gmpjpe": 102.92,
+          "sc": 12.93
+        }
+      ]
+    },
+    {
+      "name_en": "InstantTrack",
+      "name_zh": "InstantTrack",
+      "color": "#718096",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "instant",
+      "points": [
+        {
+          "sec": 340.2,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9179,
+          "fails": 413.0,
+          "fails_seeds": [
+            406,
+            420,
+            413
+          ],
+          "mpjpe": 26.02,
+          "gmpjpe": 126.63,
+          "sc": 13.28
+        },
+        {
+          "sec": 640.2,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9151,
+          "fails": 392.7,
+          "fails_seeds": [
+            321,
+            438,
+            419
+          ],
+          "mpjpe": 26.35,
+          "gmpjpe": 113.65,
+          "sc": 14.55
+        },
+        {
+          "sec": 940.2,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9178,
+          "fails": 316.0,
+          "fails_seeds": [
+            329,
+            332,
+            287
+          ],
+          "mpjpe": 25.29,
+          "gmpjpe": 109.1,
+          "sc": 14.1
+        }
+      ]
+    },
+    {
+      "name_en": "∇PO †",
+      "name_zh": "∇PO †",
+      "color": "#A24667",
+      "ours": false,
+      "gpu": "RTX 6000D",
+      "id": "nabla",
+      "points": [
+        {
+          "sec": 333.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9248,
+          "fails": 648.7,
+          "fails_seeds": [
+            581,
+            601,
+            764
+          ],
+          "mpjpe": 23.58,
+          "gmpjpe": 127.91,
+          "sc": 11.25
+        },
+        {
+          "sec": 633.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9401,
+          "fails": 232.7,
+          "fails_seeds": [
+            261,
+            188,
+            249
+          ],
+          "mpjpe": 21.21,
+          "gmpjpe": 92.89,
+          "sc": 12.6
+        },
+        {
+          "sec": 933.0,
+          "n": 3,
+          "iter": null,
+          "ret": 0.9458,
+          "fails": 60.0,
+          "fails_seeds": [
+            61,
+            53,
+            66
+          ],
+          "mpjpe": 20.21,
+          "gmpjpe": 92.04,
+          "sc": 9.9
+        }
+      ]
+    }
+  ],
+  "radar": [
+    {
+      "name_en": "MimicDuo (Ours)",
+      "name_zh": "MimicDuo（本文）",
+      "color": "#305F91",
+      "ours": true,
+      "gpu": "RTX 5090",
+      "id": "standard",
+      "ret": 0.9728,
+      "fails": 0.0,
+      "mpjpe": 16.03,
+      "gmpjpe": 49.5,
+      "sc": 0.29,
+      "vram": 19.14
+    },
+    {
+      "name_en": "XMimic-v6",
+      "name_zh": "XMimic-v6",
+      "color": "#C05621",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "xmv6",
+      "ret": 0.9656,
+      "fails": 1.7,
+      "mpjpe": 17.82,
+      "gmpjpe": 71.3,
+      "sc": 0.35,
+      "vram": 26.33
+    },
+    {
+      "name_en": "MimicNow",
+      "name_zh": "MimicNow",
+      "color": "#2E7D5B",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "now",
+      "ret": 0.9521,
+      "fails": 1.3,
+      "mpjpe": 24.01,
+      "gmpjpe": 84.9,
+      "sc": 0.39,
+      "vram": 31.14
+    },
+    {
+      "name_en": "XMimic-v4",
+      "name_zh": "XMimic-v4",
+      "color": "#8E5EA2",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "best",
+      "ret": 0.9662,
+      "fails": 49.5,
+      "mpjpe": 15.8,
+      "gmpjpe": 70.9,
+      "sc": 11.95,
+      "vram": 27.9
+    },
+    {
+      "name_en": "BlinkMimic 2",
+      "name_zh": "BlinkMimic 2",
+      "color": "#B7791F",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "blink",
+      "ret": 0.9401,
+      "fails": 114.0,
+      "mpjpe": 21.79,
+      "gmpjpe": 102.9,
+      "sc": 12.93,
+      "vram": 21.8
+    },
+    {
+      "name_en": "InstantTrack",
+      "name_zh": "InstantTrack",
+      "color": "#718096",
+      "ours": false,
+      "gpu": "RTX 5090",
+      "id": "instant",
+      "ret": 0.9178,
+      "fails": 316.0,
+      "mpjpe": 25.29,
+      "gmpjpe": 109.1,
+      "sc": 14.1,
+      "vram": 22.4
+    },
+    {
+      "name_en": "∇PO †",
+      "name_zh": "∇PO †",
+      "color": "#A24667",
+      "ours": false,
+      "gpu": "RTX 6000D",
+      "id": "nabla",
+      "ret": 0.9458,
+      "fails": 60.0,
+      "mpjpe": 20.21,
+      "gmpjpe": 92.0,
+      "sc": 9.9,
+      "vram": 77.1
+    }
+  ],
+  "engine_5090_16k": [
+    {
+      "id": "motrixgrad_cuda",
+      "vendor": "nvidia",
+      "name": "MotrixGrad · CUDA",
+      "hw": "RTX 5090",
+      "ours": true,
+      "fwd_m": 6.67,
+      "vjp_m": 4.42,
+      "fwd_gib": 0.66,
+      "vjp_gib": 0.74,
+      "ratio": "5.2× MJW",
+      "mem_note_en": "Process VRAM",
+      "mem_note_zh": "进程显存"
+    },
+    {
+      "id": "motrixgrad_rocm",
+      "vendor": "amd",
+      "name": "MotrixGrad · ROCm",
+      "hw": "PRO W7900",
+      "ours": true,
+      "fwd_m": 6.91,
+      "vjp_m": 4.83,
+      "fwd_gib": 0.24,
+      "vjp_gib": 0.29,
+      "ratio": "5.4× MJW",
+      "mem_note_en": "Process VRAM",
+      "mem_note_zh": "进程显存"
+    },
+    {
+      "id": "motrixgrad_metal",
+      "vendor": "apple",
+      "name": "MotrixGrad · Metal",
+      "hw": "M5 Max",
+      "ours": true,
+      "fwd_m": 2.56,
+      "vjp_m": 1.88,
+      "fwd_gib": 0.02,
+      "vjp_gib": 0.13,
+      "ratio": "2.0× MJW",
+      "mem_note_en": "MLX peak*",
+      "mem_note_zh": "MLX 峰值*"
+    },
+    {
+      "id": "nabla",
+      "vendor": null,
+      "name": "NablaEngine",
+      "hw": "RTX 5090",
+      "ours": false,
+      "fwd_m": 4.14,
+      "vjp_m": 2.86,
+      "fwd_gib": 1.62,
+      "vjp_gib": 2.62,
+      "ratio": null,
+      "mem_note_en": "Process VRAM",
+      "mem_note_zh": "进程显存"
+    },
+    {
+      "id": "mjwarp",
+      "vendor": null,
+      "name": "MuJoCo-Warp",
+      "hw": "RTX 5090",
+      "ours": false,
+      "fwd_m": 1.28,
+      "vjp_m": null,
+      "fwd_gib": 2.2,
+      "vjp_gib": null,
+      "ratio": null,
+      "mem_note_en": "Process VRAM",
+      "mem_note_zh": "进程显存"
+    }
+  ]
+}

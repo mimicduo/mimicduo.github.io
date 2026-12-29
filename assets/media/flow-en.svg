@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1060 374" role="img" aria-labelledby="flowtitle-en flowdesc-en" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Helvetica Neue,Arial,sans-serif">
+<title id="flowtitle-en">Two-Phase Short-Horizon Adjoint Gradients and Full-Clip State Collection</title>
+<desc id="flowdesc-en">Starting from a branch state, the 1,704D deployable policy and MotrixGrad unroll a two-phase closed-loop horizon (12 to 24 steps) while step rewards and a 32-atom HL-Gauss distributional critic provide adjoint gradients. In parallel, the deterministic online policy screens full clips forward (paired with a continuous EMA state stream) with risky-moment and rare-posture priors to cache pre-failure physical states; two-phase EMA weights are deployed and evaluated.</desc>
+<defs>
+<marker id="aqua-en" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8L2 4Z" fill="#305F91"/></marker>
+<marker id="deep-en" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8L2 4Z" fill="#203E62"/></marker>
+<marker id="orange-en" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf562f"/></marker>
+</defs>
+<path d="M0 0H1060V214H0Z" fill="#f0f5fb"/><path d="M0 218H1060V374H0Z" fill="#f4f6f9"/>
+<g fill="#0F2238" font-size="15.5">
+<text x="26" y="34" fill="#305F91" font-weight="700">a   Two-Phase Short-Horizon Closed-Loop Optimization</text>
+<text x="1031" y="34" font-size="14" text-anchor="end" fill="#466280">2,048 envs  ·  H = 12 → 24 steps (240 → 480 ms)</text>
+<g stroke="#305F91" stroke-width="2" fill="none" marker-end="url(#aqua-en)">
+<path d="M99 113H178"/><path d="M348 113H438"/><path d="M622 113H705"/><path d="M759 113H856"/><path d="M732 91V64H263V83"/>
+</g>
+<g fill="#fff" stroke="#305F91" stroke-width="1.6"><circle cx="77" cy="113" r="22"/><rect x="181" y="83" width="167" height="60" rx="5"/><rect x="441" y="83" width="181" height="60" rx="5" fill="#305F91"/><circle cx="732" cy="113" r="22"/><rect x="859" y="83" width="176" height="60" rx="5"/></g>
+<g text-anchor="middle">
+<text x="77" y="119" font-family="Georgia,serif" font-size="23" font-style="italic">s₀</text><text x="77" y="164" font-size="14">Start state</text>
+<text x="264" y="108" font-weight="700" font-size="15">Policy π (1,704D)</text><text x="264" y="130" font-size="12" fill="#4c637c">Local FK + 3-Frame Skip</text>
+<text x="392" y="99" font-size="13">Joint targets</text>
+<text x="531" y="120" font-size="20" font-weight="700" fill="white">MotrixGrad</text>
+<text x="663" y="99" font-size="13">Next state</text><text x="732" y="119" font-family="Georgia,serif" font-size="21" font-style="italic">s′</text>
+<text x="808" y="99" font-size="13">Final step</text>
+<text x="947" y="108" font-weight="700" font-size="15">Distributional V</text><text x="947" y="130" font-size="12" fill="#4c637c">32-Atom HL-Gauss</text>
+<text x="500" y="54" font-size="14" fill="#305F91">Fused local-link FK observation &amp; next control step</text>
+<path d="M947 145V182H264V146" stroke="#bf562f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#orange-en)" fill="none"/>
+<rect x="390" y="168" width="465" height="27" fill="#f0f5fb"/><text x="622" y="186" fill="#a94e2a" font-size="14.5">Adjoint gradients of step rewards &amp; distributional terminal value</text>
+</g>
+<text x="26" y="249" fill="#203E62" font-weight="700">b   Full-Library Screening &amp; Tail Curriculum</text>
+<text x="1031" y="249" font-size="14" text-anchor="end" fill="#516275">Deterministic Screening + EMA Stream  ·  Risky-Moment &amp; Rare-Posture Priors</text>
+<g fill="none" stroke="#203E62" stroke-width="2" marker-end="url(#deep-en)">
+<path d="M372 307H312"/><path d="M136 307H77V179"/><path d="M874 307H814"/>
+</g>
+<path d="M70 215L84 207M70 222L84 214" stroke="#bf562f" stroke-width="2"/><text x="90" y="218" font-size="12.5" fill="#a94e2a" font-weight="600">Stop-grad</text>
+<rect x="136" y="281" width="174" height="52" rx="5" fill="#fff" stroke="#203E62" stroke-width="1.5"/><rect x="874" y="281" width="156" height="52" rx="5" fill="#fff" stroke="#203E62" stroke-width="1.5"/>
+<g text-anchor="middle"><text x="223" y="313" font-weight="700" font-size="15.5">Branch State Pool</text><text x="952" y="313" font-weight="700" font-size="15.5">Motion Library</text>
+<text x="223" y="356" font-size="13.5" fill="#516275">Config, vel, action &amp; history</text>
+<path d="M398 310H780" stroke="#b0c3d9" stroke-width="2"/>
+<g fill="#516275"><rect x="773" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="748" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="723" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="698" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="673" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="648" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="623" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="598" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="573" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="548" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="523" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="498" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="473" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="448" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="423" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="398" y="301" width="14" height="18" rx="2" fill="#bf562f"/></g>
+<path d="M423 287v-6h114v6" fill="none" stroke="#305F91" stroke-width="1.5"/>
+<text x="480" y="271" font-size="14" fill="#305F91">Save pre-failure states</text>
+<text x="405" y="350" fill="#a94e2a" font-size="13.5">Failure frame</text><text x="761" y="350" fill="#203E62" font-size="13.5">Frame 0</text>
+<path d="M700 341H493" stroke="#203E62" marker-end="url(#deep-en)" stroke-width="1.5"/><text x="650" y="287" font-size="14.5" fill="#203E62">MotrixGrad forward rollout</text></g>
+</g></svg>

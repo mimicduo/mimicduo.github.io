@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1060 374" role="img" aria-labelledby="flowtitle flowdesc" xmlns="http://www.w3.org/2000/svg">
+<title id="flowtitle">Anytime 短时物理梯度与整段状态采集</title>
+<desc id="flowdesc">起点状态在 1,704 维部署策略与 MotrixGrad 之间沿两阶段时域（12 步切换至 24 步）闭环前向展开，由逐步奖励与 32-Atom HL-Gauss 分布式末端价值回传伴随梯度。另一条路径使用确定性在线策略筛查完整动作（并配持续 EMA 状态流），结合风险时刻/罕见姿态课程缓存失稳前真实状态，送入分支状态池；独立评测与部署采用两阶段 EMA 权重。</desc>
+<defs>
+<marker id="aqua" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8L2 4Z" fill="#305F91"/></marker>
+<marker id="deep" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8L2 4Z" fill="#203E62"/></marker>
+<marker id="orange" markerWidth="8" markerHeight="8" orient="auto" refX="7" refY="4"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf562f"/></marker>
+</defs>
+<path d="M0 0H1060V214H0Z" fill="#f0f5fb"/><path d="M0 218H1060V374H0Z" fill="#f4f6f9"/>
+<g fill="#0F2238" font-size="16.5">
+<text x="26" y="34" letter-spacing="1" fill="#305F91" font-weight="700">a　两阶段短时闭环优化</text>
+<text x="1031" y="34" font-size="14.5" text-anchor="end" fill="#466280">2,048 个环境　·　H = 12 → 24 步（240 → 480 ms）</text>
+<g stroke="#305F91" stroke-width="2" fill="none" marker-end="url(#aqua)">
+<path d="M99 113H184"/><path d="M342 113H438"/><path d="M622 113H707"/><path d="M761 113H862"/><path d="M734 91V64H263V83"/>
+</g>
+<g fill="#fff" stroke="#305F91" stroke-width="1.6"><circle cx="77" cy="113" r="22"/><rect x="187" y="83" width="155" height="60" rx="5"/><rect x="441" y="83" width="181" height="60" rx="5" fill="#305F91"/><circle cx="734" cy="113" r="22"/><rect x="865" y="83" width="168" height="60" rx="5"/></g>
+<g text-anchor="middle">
+<text x="77" y="119" font-family="Georgia,serif" font-size="23" font-style="italic">s₀</text><text x="77" y="164" font-size="14.5">起点状态</text>
+<text x="264" y="109" font-weight="700" font-size="16">部署策略 π (1,704D)</text><text x="264" y="131" font-size="12.5" fill="#4c637c">局部 FK + 3 帧目标跳接</text>
+<text x="390" y="99" font-size="13.5">关节目标</text>
+<text x="531" y="120" font-size="20" font-weight="700" fill="white">MotrixGrad</text>
+<text x="664" y="99" font-size="13.5">下一状态</text><text x="734" y="119" font-family="Georgia,serif" font-size="21" font-style="italic">s′</text>
+<text x="812" y="99" font-size="13.5">到达末步</text>
+<text x="949" y="109" font-weight="700" font-size="15.5">分布式价值 V</text><text x="949" y="131" font-size="12.5" fill="#4c637c">32-Atom HL-Gauss</text>
+<text x="500" y="54" font-size="14.5" fill="#305F91">实时局部刚体 FK 观测，继续下一控制步</text>
+<path d="M949 145V182H264V146" stroke="#bf562f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#orange)" fill="none"/>
+<rect x="444" y="168" width="356" height="27" fill="#f0f5fb"/><text x="622" y="187" fill="#a94e2a" font-size="15.5">逐步奖励与分布式末端价值的伴随梯度</text>
+</g>
+<text x="26" y="249" letter-spacing="1" fill="#203E62" font-weight="700">b　整段动作筛查与长尾课程</text>
+<text x="1031" y="249" font-size="14.5" text-anchor="end" fill="#516275">确定性筛查 + 持续 EMA 流　·　风险时刻与罕见姿态先验</text>
+<g fill="none" stroke="#203E62" stroke-width="2" marker-end="url(#deep)">
+<path d="M372 307H307"/><path d="M140 307H77V179"/><path d="M876 307H814"/>
+</g>
+<path d="M70 215L84 207M70 222L84 214" stroke="#bf562f" stroke-width="2"/><text x="90" y="218" font-size="12.5" fill="#a94e2a" font-weight="600">截断梯度</text>
+<rect x="140" y="281" width="164" height="52" rx="5" fill="#fff" stroke="#203E62" stroke-width="1.5"/><rect x="876" y="281" width="152" height="52" rx="5" fill="#fff" stroke="#203E62" stroke-width="1.5"/>
+<g text-anchor="middle"><text x="222" y="313" font-weight="700">分支状态池</text><text x="951" y="313" font-weight="700">动作库</text>
+<text x="221" y="356" font-size="13.5" fill="#516275">构型、速度、动作与历史</text>
+<path d="M398 310H780" stroke="#b0c3d9" stroke-width="2"/>
+<g fill="#516275"><rect x="773" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="748" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="723" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="698" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="673" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="648" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="623" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="598" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="573" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="548" y="301" width="14" height="18" rx="2" fill="#9bb4d0"/><rect x="523" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="498" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="473" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="448" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="423" y="301" width="14" height="18" rx="2" fill="#305F91"/><rect x="398" y="301" width="14" height="18" rx="2" fill="#bf562f"/></g>
+<path d="M423 287v-6h114v6" fill="none" stroke="#305F91" stroke-width="1.5"/>
+<text x="480" y="271" font-size="14.5" fill="#305F91">保存失稳前状态</text>
+<text x="405" y="350" fill="#a94e2a" font-size="13.5">失稳位置</text><text x="761" y="350" fill="#203E62" font-size="13.5">第零帧</text>
+<path d="M700 341H493" stroke="#203E62" marker-end="url(#deep)" stroke-width="1.5"/><text x="633" y="287" font-size="15.5" fill="#203E62">MotrixGrad 前向仿真</text></g>
+</g></svg>

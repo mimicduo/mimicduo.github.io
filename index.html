@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes</title>
+  <meta name="description" content="MimicDuo co-designs MotrixGrad differentiable physics and two-horizon policy learning to track all 129,514 BONES-SEED humanoid motions in minutes on a single consumer GPU, without a world model.">
+  <meta property="og:title" content="MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes">
+  <meta property="og:description" content="Two horizons, one differentiable physics engine, zero world model — 83.8 s to zero failures and 15.3 min to zero falls across all 3 seeds on 129,514 motions on one RTX 5090.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes">
+  <meta name="citation_title" content="MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes">
+  <meta name="citation_author" content="Jia, Yufei">
+  <meta name="citation_author" content="Cao, Zhanxiang">
+  <meta name="citation_author" content="Wang, Simiao">
+  <meta name="citation_author" content="Wang, Zifan">
+  <meta name="citation_author" content="Li, Meng">
+  <meta name="citation_author" content="Zhang, Heng">
+  <meta name="citation_author" content="Cui, Hanqing">
+  <meta name="citation_author" content="Gao, Yue">
+  <meta name="citation_author" content="Yu, Mingrui">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_arxiv_id" content="2612.45358">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.45358">
+  <meta name="citation_public_url" content="https://mimicduo.github.io/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 34' fill='none' stroke-width='6.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 29.5 L17.5 4.5 L30 29.5' stroke='%23203E62'/%3E%3Cpath d='M25.5 29.5 L37.5 4.5 L50 29.5' stroke='%236595C5'/%3E%3C/svg%3E">
+  <script>
+    (function(){
+      try{
+        var t=localStorage.getItem('mimicduo_theme');
+        if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+        if(t==='dark'){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#0f141c';}
+      }catch(_){}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="page-editorial">
+
+  <!-- 48px Translucent Frosted Sticky Top Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+      <div class="brand">
+        <a class="brand-motphys-link" href="https://www.motphys.com/" target="_blank" rel="noopener" aria-label="Motphys">
+          <svg class="motphys-logo-svg" viewBox="120 180.5 155.6 73.6" width="38" height="18" fill="currentColor" aria-hidden="true">
+            <polygon points="189.56 197.29 160.73 197.29 154.44 205.29 195.82 205.29 189.56 197.29"/>
+            <path d="m178.19,182.76c-1.53-1.96-4.5-1.96-6.04,0l-5.14,6.54h16.28l-5.11-6.53Z"/>
+            <path d="m273.97,247.09l-50.33-64.33c-1.53-1.96-4.5-1.96-6.04,0l-19.8,25.06-4.34,5.47h-45.31l-6.29,8h45.44l-6.29,8h-45.43l-6.29,8h45.44l-6.29,8h-45.44l-1.41,1.79c-1.98,2.52-.19,6.21,3.01,6.21h146.35c3.2,0,4.99-3.68,3.02-6.2Z"/>
+          </svg>
+        </a><i class="brand-sep" aria-hidden="true"></i><a class="brand-mimicduo-link" href="#top" aria-label="MimicDuo">
+          <svg class="brand-logo-svg" width="30" height="19" viewBox="0 0 56 34" fill="none" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 29.5 L17.5 4.5 L30 29.5" stroke="#203E62"/>
+            <path d="M25.5 29.5 L37.5 4.5 L50 29.5" stroke="#6595C5"/>
+          </svg><span class="brand-mimic">Mimic</span><span class="brand-duo">Duo</span>
+        </a>
+      </div>
+      <div class="nav-right">
+        <nav class="nav-links" data-i18n-aria="aria_sections" aria-label="Page sections">
+          <a href="#film" data-i18n="nav_film">Film</a>
+          <a href="#results" data-i18n="nav_results">Results</a>
+          <a href="#engine" data-i18n="nav_engine">MotrixGrad</a>
+          <a href="#how-it-works" data-i18n="nav_method">How It Works</a>
+          <a href="#gallery" data-i18n="nav_gallery">Motions</a>
+          <a href="#real-robot" data-i18n="nav_hardware">Real Robot</a>
+          <a href="#embodiments" data-i18n="nav_embodiments">Cross-Embodiment</a>
+        </nav>
+        <div class="nav-paper-links">
+          <a class="nav-paper-cta" href="paper/" data-i18n="nav_paper">Paper ↗</a>
+          <a class="nav-pdf-cta" href="https://arxiv.org/abs/2612.45358" target="_blank" rel="noopener">arXiv</a>
+        </div>
+        <div class="lang-switch" id="ctrl-lang" role="group" data-i18n-aria="aria_language" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="aria_theme" aria-label="Toggle dark mode" title="Toggle dark mode / 切换深色模式">
+          <svg class="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" data-i18n-aria="menu_toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle section menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" data-i18n-aria="aria_mobile_sections" aria-label="Mobile sections" hidden>
+    <a class="mobile-paper-link" href="paper/" data-i18n="cta_read_paper">Read Interactive Paper ↗</a>
+    <a class="mobile-paper-link" href="https://arxiv.org/abs/2612.45358" target="_blank" rel="noopener" data-i18n="cta_arxiv">arXiv</a>
+    <a href="#film" data-i18n="nav_film">Film</a>
+    <a href="#scale" data-i18n="nav_scale">Compute Scale</a>
+    <a href="#results" data-i18n="nav_results">Results</a>
+    <a href="#engine" data-i18n="nav_engine">MotrixGrad</a>
+    <a href="#how-it-works" data-i18n="nav_method">How It Works</a>
+    <a href="#gallery" data-i18n="nav_gallery">Motions</a>
+    <a href="#real-robot" data-i18n="nav_hardware">Real Robot</a>
+    <a href="#embodiments" data-i18n="nav_embodiments">Cross-Embodiment</a>
+    <a href="#limitations" data-i18n="nav_limitations">Limitations</a>
+    <a href="#citation" data-i18n="nav_citation">BibTeX</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- HERO: Studio Wordmark + Thesis + Authors + Paper Action Bar         -->
+    <!-- =================================================================== -->
+    <section class="hero-section hero-section--bleed" id="hero" data-hero-state="settled">
+      <div class="hero-stage-shell" id="hero-stage-shell">
+        <div id="media-hero" aria-live="polite"></div>
+        <div class="hero-dark-wordmark" aria-hidden="true"><span>Mimic</span><span class="hero-dark-duo">Duo</span></div>
+        <button class="hero-replay-btn" id="btn-replay-intro" type="button" data-i18n="cta_replay_intro">↻ Replay Intro</button>
+      </div>
+
+      <div class="container hero-lockup">
+        <h1 class="hero-display" data-i18n-html="hero_display_html">
+          Zero world model. <span class="hero-display-accent">Zero failures.</span>
+        </h1>
+        <p class="hero-oneliner" data-i18n-html="hero_oneliner_html">
+          One policy tracks all <strong>129,514</strong> motions in minutes on a single consumer GPU — through co-designed differentiable physics, not a learned world model, with native <strong>CUDA</strong>, <strong>ROCm</strong>, and <strong>Metal</strong> support.
+        </p>
+        <p class="hero-paper-title" data-i18n="hero_paper_title">MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes</p>
+
+        <!-- Authors & Affiliations (English-only across modes) -->
+        <div class="hero-authors-block" lang="en">
+          <div class="hero-authors">
+            <span>Yufei Jia<sup>1*</sup></span>
+            <span>Zhanxiang Cao<sup>2,3*</sup></span>
+            <span>Simiao Wang<sup>4</sup></span>
+            <span>Zifan Wang<sup>5</sup></span>
+            <span>Meng Li<sup>6</sup></span>
+            <i class="hero-author-break" aria-hidden="true"></i>
+            <span>Heng Zhang<sup>7†</sup></span>
+            <span>Hanqing Cui<sup>7†</sup></span>
+            <span>Yue Gao<sup>2,3†</sup></span>
+            <span>Mingrui Yu<sup>8†</sup></span>
+          </div>
+          <div class="hero-affils">
+            <span><sup>1</sup>Tsinghua University (THU)</span>
+            <span><sup>2</sup>Shanghai Jiao Tong University (SJTU)</span>
+            <span><sup>3</sup>Shanghai Innovation Institute (SII)</span>
+            <span><sup>4</sup>AIR, Tsinghua University</span>
+            <i class="hero-affil-break" aria-hidden="true"></i>
+            <span><sup>5</sup>HKUST(GZ)</span>
+            <span><sup>6</sup>Northeastern University (NEU)</span>
+            <span><sup>7</sup>Motphys</span>
+            <span><sup>8</sup>UC Berkeley</span>
+          </div>
+          <div class="hero-author-notes">
+            <span><sup>*</sup> Equal contribution</span>
+            <span><sup>†</sup> Advising</span>
+            <span>Correspondence: Yufei Jia &lt;<a href="mailto:jyf23@mails.tsinghua.edu.cn">jyf23@mails.tsinghua.edu.cn</a>&gt;</span>
+          </div>
+        </div>
+
+        <div class="hero-action-bar" aria-label="Paper and code links">
+          <a class="hero-pill hero-pill--motphys" href="https://www.motphys.com/" target="_blank" rel="noopener" aria-label="Motphys">
+            <svg class="motphys-full-logo-svg" viewBox="118 179 564 92" width="76" height="13" fill="currentColor" aria-hidden="true">
+              <g>
+                <polygon points="189.56 197.29 160.73 197.29 154.44 205.29 195.82 205.29 189.56 197.29"/>
+                <path d="m178.19,182.76c-1.53-1.96-4.5-1.96-6.04,0l-5.14,6.54h16.28l-5.11-6.53Z"/>
+                <path d="m273.97,247.09l-50.33-64.33c-1.53-1.96-4.5-1.96-6.04,0l-19.8,25.06-4.34,5.47h-45.31l-6.29,8h45.44l-6.29,8h-45.43l-6.29,8h45.44l-6.29,8h-45.44l-1.41,1.79c-1.98,2.52-.19,6.21,3.01,6.21h146.35c3.2,0,4.99-3.68,3.02-6.2Z"/>
+              </g>
+              <g>
+                <path d="m363.5,253.29h-13.56s0-45.66,0-45.66l-17.49,31.46h-9.11l-17.8-31.77v45.99h-13.56v-71.86h13.56l22.36,40.88,22.05-40.88h13.56v71.85Z"/>
+                <path d="m372.51,229.05v-6.42c0-8,2.17-14.09,6.52-18.27,4.35-4.17,10.35-6.26,18.01-6.26s13.54,2.1,17.85,6.31,6.47,10.28,6.47,18.22v6.42c0,8.07-2.16,14.21-6.47,18.42-4.31,4.21-10.26,6.31-17.85,6.31s-13.66-2.1-18.01-6.31c-4.35-4.21-6.52-10.35-6.52-18.42Zm36.12-6.21c0-4.55-1-7.92-3-10.09-2-2.17-4.86-3.26-8.59-3.26-7.87,0-11.8,4.45-11.8,13.35v6.11c0,8.9,3.93,13.35,11.8,13.35s11.59-4.45,11.59-13.35v-6.11Z"/>
+                <path d="m445.89,235.47c0,2.35.5,4.02,1.5,5.02,1,1,2.67,1.5,5.02,1.5h4.55v10.87h-6.93c-5.45,0-9.63-1.43-12.52-4.29-2.9-2.86-4.35-6.95-4.35-12.27v-28.25h-9.42v-9h9.42v-10.56l12.73-4.45v15.01h12.21v9h-12.21v27.43Z"/>
+                <path d="m479.63,199.04v6.11c4-4.69,9.11-7.04,15.32-7.04s11.52,2.07,15.32,6.21,5.69,10.11,5.69,17.91v6.73c0,5.18-.91,9.64-2.74,13.4-1.83,3.76-4.33,6.61-7.5,8.54-3.17,1.93-6.8,2.9-10.87,2.9-6.42,0-11.38-2.14-14.9-6.42v21.63h-12.83v-69.97h12.52Zm23.49,29.39v-5.59c0-8.9-3.83-13.35-11.49-13.35-3.66,0-6.52,1.16-8.59,3.47-2.07,2.31-3.1,5.54-3.1,9.68v6.83c0,3.93,1.07,7.06,3.21,9.37,2.14,2.31,5.04,3.47,8.69,3.47s6.45-1.16,8.38-3.47c1.93-2.31,2.9-5.78,2.9-10.4Z"/>
+                <path d="m537.48,181.44v23.29c1.86-2.07,4.14-3.64,6.83-4.71,2.69-1.07,5.59-1.6,8.69-1.6,6.21,0,11.04,1.83,14.49,5.49s5.17,8.8,5.17,15.42v33.53h-12.83v-30.95c0-8.07-3.55-12.11-10.66-12.11-3.66,0-6.52,1.05-8.59,3.16-2.07,2.1-3.11,5.26-3.11,9.47v30.43h-12.83v-71.42h12.83Z"/>
+                <path d="m606.52,257.52c-1.52,3.93-3.76,6.8-6.73,8.59-2.97,1.79-6.83,2.69-11.59,2.69h-4.97v-11.49h5.59c2.48,0,4.29-.33,5.43-.98,1.14-.66,2.05-1.88,2.74-3.67l.31-.93-21.94-52.68h13.87l13.97,36.02,12.83-36.02h13.35l-22.87,58.48Z"/>
+                <path d="m631.56,236.3v-.31h12.01v.21c0,2.14,1,3.83,3,5.07s4.97,1.86,8.9,1.86c3.66,0,6.43-.52,8.33-1.55s2.85-2.55,2.85-4.55c0-1.66-.67-2.93-2.02-3.83-1.34-.9-3.54-1.52-6.57-1.86l-7.97-.93c-6.07-.76-10.54-2.36-13.4-4.81-2.86-2.45-4.3-5.95-4.3-10.51,0-5.31,2-9.42,6-12.32,4-2.9,9.49-4.35,16.46-4.35s12.8,1.45,16.87,4.35c4.07,2.9,6.11,6.9,6.11,12.01v.41h-11.9v-.31c0-2.07-.93-3.66-2.79-4.76-1.86-1.1-4.66-1.66-8.38-1.66-3.52,0-6.12.5-7.81,1.5-1.69,1-2.54,2.43-2.54,4.3,0,1.52.59,2.73,1.76,3.62,1.17.9,3.14,1.48,5.9,1.76l8.59,1.04c6.21.69,10.8,2.33,13.77,4.92,2.97,2.59,4.45,6.12,4.45,10.61,0,5.59-2.16,9.87-6.47,12.83-4.31,2.97-10.19,4.45-17.65,4.45s-13.01-1.5-17.08-4.5c-4.07-3-6.11-7.23-6.11-12.68Z"/>
+              </g>
+            </svg>
+          </a>
+          <a class="hero-pill hero-pill--primary" href="paper/">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Paper</span>
+          </a>
+          <a class="hero-pill" href="https://arxiv.org/abs/2612.45358" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
+            <span data-i18n="cta_arxiv">arXiv</span>
+          </a>
+          <a class="hero-pill hero-pill--repo" href="https://github.com/mimicduo/MimicDuo" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>MimicDuo</span>
+          </a>
+          <a class="hero-pill hero-pill--repo" href="https://github.com/mimicduo/MimicDuo-ROCm" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>MimicDuo-ROCm</span>
+          </a>
+          <a class="hero-pill hero-pill--repo" href="https://github.com/mimicduo/MimicDuo-Metal" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>MimicDuo-Metal</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 0. LAUNCH FILM (48s Native 50 fps, Device-Adaptive HEVC/H.264/720p) -->
+    <!-- =================================================================== -->
+    <section class="film-section section--subtle" id="film" data-i18n-aria="aria_film" aria-label="Launch Film">
+      <div class="container">
+        <div class="film-header">
+          <div>
+            <p class="hero-eyebrow" data-i18n="film_eyebrow">LAUNCH FILM</p>
+            <h2 class="highlights-title" data-i18n="film_title">Exact Physics at Full-Catalog Scale</h2>
+          </div>
+        </div>
+
+        <div class="film-stage-frame" id="launch-film-host"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 1. COMPUTE SCALE (Logarithmic log10 GPU-Compute Axis)               -->
+    <!-- =================================================================== -->
+    <section class="scale-section" id="scale" data-i18n-aria="aria_scale" aria-label="Training compute comparison">
+      <div class="container container--narrow">
+        <p class="hero-eyebrow text-center" data-i18n="scale_eyebrow">COMPUTE SCALE</p>
+        <h2 class="scale-headline" data-i18n-html="scale_headline_html">From a week on a cluster<br>to minutes on one GPU.</h2>
+        <p class="scale-lead" data-i18n-html="scale_lead_html"></p>
+
+        <div class="time-scale-bars" id="time-scale-bars" role="img" data-i18n-aria="aria_scale_bars" aria-label="Logarithmic total GPU compute comparison across methods"></div>
+        <p class="scale-footnote" data-i18n="scale_footnote"></p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. KEY RESULTS: 3-IN-1-ROW CHARTS (Return, Fails, Radar) + FINDINGS -->
+    <!-- =================================================================== -->
+    <section class="section section--subtle" id="results" data-i18n-aria="aria_results" aria-label="Core findings, convergence, and radar profile">
+      <div class="container container--wide">
+        <div class="editorial-head">
+          <p class="hero-eyebrow" data-i18n="res_eyebrow">KEY RESULTS</p>
+          <h2 class="editorial-title" data-i18n="res_title">Full-Library Benchmark &amp; Key Findings</h2>
+          <p class="editorial-lead" data-i18n-html="res_lead_html"></p>
+        </div>
+
+        <!-- Unified 3-in-1-Row Overview Visual: a. Normalized Return | b. Failed Motions | c. 6-Axis Radar -->
+        <div class="figure-block convergence-block">
+          <div class="figure-toolbar">
+            <div class="figure-title-group">
+              <span class="figure-heading" data-i18n="conv_heading">Full-Library Convergence &amp; Six-Metric Profile (129,514 Motions · Live scON)</span>
+            </div>
+          </div>
+
+          <div class="legend-strip" id="conv-legend"></div>
+
+          <div class="results-visual-trio">
+            <div class="results-panel">
+              <div class="chart-canvas" id="conv-ret-chart"></div>
+            </div>
+            <div class="results-panel results-panel--divider">
+              <div class="chart-canvas" id="conv-fails-chart"></div>
+            </div>
+            <div class="results-panel results-panel--radar">
+              <div class="chart-canvas" id="radar-chart"></div>
+            </div>
+          </div>
+
+          <p class="figure-caption" data-i18n="conv_caption"></p>
+        </div>
+
+        <div class="takeaways-grid">
+          <article class="takeaway-card">
+            <span class="takeaway-kicker" data-i18n="tk1_kicker">01 · Full-Library Convergence</span>
+            <strong class="takeaway-stat">85 s → 15.3 min</strong>
+            <h3 class="takeaway-title" data-i18n="tk1_title">Matches world-model speed, reaches zero failures across all seeds</h3>
+            <p class="takeaway-body" data-i18n-html="tk1_body_html"></p>
+          </article>
+
+          <article class="takeaway-card">
+            <span class="takeaway-kicker" data-i18n="tk2_kicker">02 · Global Accuracy &amp; Transfer</span>
+            <strong class="takeaway-stat">−30% <small data-i18n="tk2_unit">global drift</small></strong>
+            <h3 class="takeaway-title" data-i18n="tk2_title">Sharper global trajectories and strongest zero-shot transfer</h3>
+            <p class="takeaway-body" data-i18n-html="tk2_body_html"></p>
+          </article>
+
+          <article class="takeaway-card">
+            <span class="takeaway-kicker" data-i18n="tk3_kicker">03 · Two Scientific Findings</span>
+            <strong class="takeaway-stat">0.48 s <small data-i18n="tk3_unit">&amp; scON</small></strong>
+            <h3 class="takeaway-title" data-i18n="tk3_title">A physical window lower bound and why self-collision matters</h3>
+            <p class="takeaway-body" data-i18n-html="tk3_body_html"></p>
+          </article>
+        </div>
+
+        <div class="paper-callout">
+          <div class="paper-callout-body">
+            <p class="hero-eyebrow" data-i18n="bridge_eyebrow">FULL EMPIRICAL STUDY IN THE PAPER</p>
+            <h3 class="paper-callout-title" data-i18n="bridge_title">All 11 baselines, engine microbenchmarks, ablations &amp; 60-min curves</h3>
+            <p class="paper-callout-desc" data-i18n="bridge_desc"></p>
+          </div>
+          <div class="paper-callout-actions">
+            <a class="hero-pill hero-pill--primary" href="paper/#results" data-i18n="bridge_btn_results">Open Interactive Paper →</a>
+            <a class="hero-pill" href="https://arxiv.org/abs/2612.45358" target="_blank" rel="noopener" data-i18n="cta_arxiv">arXiv</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MOTRIXGRAD: Differentiable Rigid-Body Physics Engine             -->
+    <!-- =================================================================== -->
+    <section class="section" id="engine" data-i18n-aria="aria_engine" aria-label="MotrixGrad differentiable physics engine">
+      <div class="container">
+        <div class="editorial-head">
+          <p class="hero-eyebrow" data-i18n="eng_eyebrow">DIFFERENTIABLE PHYSICS ENGINE</p>
+          <h2 class="editorial-title" data-i18n="eng_title">MotrixGrad: Exact physics across CUDA, ROCm &amp; Metal.</h2>
+          <p class="editorial-lead" data-i18n-html="eng_lead_html"></p>
+        </div>
+
+        <div class="platform-strip" aria-label="Supported GPU backends">
+          <div class="platform-chip">
+            <span class="platform-logo platform-logo--nvidia" aria-hidden="true">
+              <svg viewBox="0 3.5 24 17" width="22" height="16" fill="currentColor"><path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg>
+            </span>
+            <strong class="platform-name">NVIDIA CUDA</strong>
+          </div>
+          <div class="platform-chip">
+            <span class="platform-logo platform-logo--amd" aria-hidden="true">
+              <svg viewBox="0 8.6 24 6.8" width="42" height="12" fill="currentColor"><path d="M18.324 9.137l1.559 1.56h2.556v2.557L24 14.814V9.137zM2 9.52l-2 4.96h1.309l.37-.982H3.9l.408.982h1.338L3.432 9.52zm4.209 0v4.955h1.238v-3.092l1.338 1.562h.188l1.338-1.556v3.091h1.238V9.52H10.47l-1.592 1.845L7.287 9.52zm6.283 0v4.96h2.057c1.979 0 2.88-1.046 2.88-2.472 0-1.36-.937-2.488-2.747-2.488zm1.237.91h.792c1.17 0 1.63.711 1.63 1.57 0 .728-.372 1.572-1.616 1.572h-.806zm-10.985.273l.791 1.932H2.008zm17.137.307l-1.604 1.603v2.25h2.246l1.604-1.607h-2.246z"/></svg>
+            </span>
+            <strong class="platform-name">AMD ROCm / HIP</strong>
+          </div>
+          <div class="platform-chip">
+            <span class="platform-logo platform-logo--apple" aria-hidden="true">
+              <svg viewBox="2 0 20 24" width="14" height="17" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            </span>
+            <strong class="platform-name">Apple Metal + MLX</strong>
+          </div>
+        </div>
+
+        <div class="takeaways-grid engine-pillars">
+          <article class="takeaway-card">
+            <span class="takeaway-kicker" data-i18n="eng_p1_kicker">01 · Coupled Dynamics</span>
+            <h3 class="takeaway-title" data-i18n="eng_p1_title">Discrete impulse balance</h3>
+            <p class="takeaway-body" data-i18n-html="eng_p1_body_html"></p>
+          </article>
+          <article class="takeaway-card">
+            <span class="takeaway-kicker" data-i18n="eng_p2_kicker">02 · Constant Memory</span>
+            <h3 class="takeaway-title" data-i18n="eng_p2_title">Implicit adjoint differentiation</h3>
+            <p class="takeaway-body" data-i18n-html="eng_p2_body_html"></p>
+          </article>
+          <article class="takeaway-card">
+            <span class="takeaway-kicker" data-i18n="eng_p3_kicker">03 · Fixed-Sparsity CUDA</span>
+            <h3 class="takeaway-title" data-i18n="eng_p3_title">Warp-specialized solver &amp; capsule barrier</h3>
+            <p class="takeaway-body" data-i18n-html="eng_p3_body_html"></p>
+          </article>
+        </div>
+
+        <div class="figure-block engine-compare-block">
+          <div class="figure-toolbar">
+            <div class="figure-title-group">
+              <span class="figure-heading" data-i18n="eng_chart_heading">Physics Engine Snapshot at 16,384 Parallel Environments (RTX 5090 · 4 × 5 ms)</span>
+            </div>
+          </div>
+          <div class="engine-compare-grid" id="engine-compare-chart"></div>
+          <p class="figure-caption" data-i18n="eng_chart_caption"></p>
+        </div>
+
+        <div class="paper-link-strip">
+          <span data-i18n="eng_paper_hint">Scaling curves across 1k–32k environments, RTX 6000D numbers, and finite-difference gradient checks are reported in Sections 3 &amp; 5.2 of the paper.</span>
+          <a class="paper-inline-btn" href="paper/#engine" data-i18n="eng_paper_cta">Engine Details in Paper →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. HOW IT WORKS: Two Horizons. One Physics Engine.                  -->
+    <!-- =================================================================== -->
+    <section class="section section--subtle" id="how-it-works" data-i18n-aria="aria_method" aria-label="How MimicDuo works">
+      <div class="container">
+        <div class="editorial-head">
+          <p class="hero-eyebrow" data-i18n="method_eyebrow">HOW IT WORKS</p>
+          <h2 class="editorial-title" data-i18n="method_title">Two horizons. One physics engine.</h2>
+          <p class="editorial-lead" data-i18n-html="method_lead_html"></p>
+        </div>
+
+        <div class="ideas-grid">
+          <article class="idea-card">
+            <div class="idea-num">01</div>
+            <h3 class="idea-title" data-i18n="idea1_title">Let states—not gradients—cross the long horizon</h3>
+            <p class="idea-problem" data-i18n="idea1_sub">Long-horizon forward screening · Short-horizon analytic gradients</p>
+            <p class="idea-body" data-i18n-html="idea1_body_html"></p>
+          </article>
+
+          <article class="idea-card">
+            <div class="idea-num">02</div>
+            <h3 class="idea-title" data-i18n="idea2_title">Direct max-entropy gradients with a distributional value</h3>
+            <p class="idea-problem" data-i18n="idea2_sub">Deployable onboard obs · Z₂ mirror symmetry · Anytime EMA</p>
+            <p class="idea-body" data-i18n-html="idea2_body_html"></p>
+          </article>
+        </div>
+
+        <figure class="flow-figure">
+          <div class="flow-svg-frame">
+            <img id="flow-diagram-img" src="assets/media/flow-en.svg" alt="MimicDuo two-horizon training loop on MotrixGrad" loading="lazy">
+          </div>
+          <figcaption class="flow-caption" data-i18n="flow_caption"></figcaption>
+        </figure>
+
+        <div class="paper-link-strip">
+          <span data-i18n="method_paper_hint">Full formulation, reward/boundary costs, and system schedules (Eqs. 1–8) are detailed in Section 4 &amp; Appendix A of the paper.</span>
+          <a class="paper-inline-btn" href="paper/#method" data-i18n="method_paper_cta">Read Method in Interactive Paper →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. MOTION GALLERY: Every Motion. One Policy. (G1 + T800)            -->
+    <!-- =================================================================== -->
+    <section class="gallery-section" id="gallery" data-i18n-aria="aria_gallery" aria-label="Motion gallery">
+      <div class="container">
+        <div class="highlights-head gallery-head">
+          <div>
+            <p class="hero-eyebrow" data-i18n="gal_eyebrow">MOTION GALLERY</p>
+            <h2 class="highlights-title" data-i18n="gal_title">Every motion. One policy.</h2>
+            <p class="section-sub-compact" data-i18n="gal_sub">Physically simulated whole-body rollouts across Unitree G1 (29-DoF) and EngineAI T800 (25-DoF).</p>
+          </div>
+          <div class="gallery-head-controls">
+            <div class="gallery-filters" id="gallery-filters" role="tablist" data-i18n-aria="aria_filter" aria-label="Filter motion gallery by humanoid">
+              <button class="gallery-filter-pill active" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="gal_filter_all">All (17)</button>
+              <button class="gallery-filter-pill" type="button" role="tab" aria-selected="false" data-filter="g1" data-i18n="gal_filter_g1">Unitree G1 (8)</button>
+              <button class="gallery-filter-pill" type="button" role="tab" aria-selected="false" data-filter="t800" data-i18n="gal_filter_t800">EngineAI T800 (9)</button>
+            </div>
+            <div class="highlights-arrows">
+              <button class="circle-ctrl-btn" id="gal-prev" data-i18n-aria="gal_prev" type="button" aria-label="Previous motion clip">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+              </button>
+              <button class="circle-ctrl-btn" id="gal-next" data-i18n-aria="gal_next" type="button" aria-label="Next motion clip">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-stage gallery-stage" id="gallery-stage" tabindex="0" aria-roledescription="carousel">
+        <div class="carousel-track" id="gallery-track"></div>
+      </div>
+
+      <div class="gallery-pagination">
+        <div class="gallery-dots" id="gallery-dots" role="tablist" data-i18n-aria="aria_clip" aria-label="Select motion clip"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. REAL-WORLD HARDWARE: Sim to Real. Zero-Shot.                     -->
+    <!-- =================================================================== -->
+    <section class="section section--subtle real-robot-section" id="real-robot" data-i18n-aria="aria_hardware" aria-label="Real-world hardware validation">
+      <div class="container">
+        <div class="highlights-head">
+          <div>
+            <p class="hero-eyebrow" data-i18n="hw_eyebrow">REAL-WORLD HARDWARE</p>
+            <h2 class="highlights-title" data-i18n="hw_title">Sim to real. Zero-shot.</h2>
+            <p class="section-sub-compact" data-i18n="hw_sub"></p>
+          </div>
+          <div class="hw-controls">
+            <button class="toggle-btn" id="hw-replay-btn" type="button" data-i18n="hw_replay">Replay Flip (3.7 s)</button>
+            <button class="toggle-btn" id="hw-slow-btn" type="button" aria-pressed="false" data-i18n="hw_slow">0.25× Slow-Mo</button>
+            <a class="toggle-btn toggle-btn--link" href="paper/#hardware" data-i18n="hw_paper_link">Section 6 in Paper →</a>
+          </div>
+        </div>
+
+        <div class="hw-grid">
+          <div class="hw-video-card">
+            <video id="hw-backflip-video" controls muted playsinline preload="metadata" poster="assets/media/real_g1_backflip_poster.jpg" aria-label="Unitree G1 Real-Robot Backflip, 7.4 s">
+              <source src="assets/media/real_g1_backflip.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hw-shots-panel">
+            <p class="hw-shots-hint" data-i18n="hw_shots_hint">Click any phase keyframe to jump to that moment:</p>
+            <div class="hw-shots-grid" id="hw-shots">
+              <button class="hw-shot" type="button" data-time="4.71">
+                <img loading="lazy" src="assets/media/real_g1_4.71.jpg" alt="4.71 s Crouch">
+                <span class="hw-shot-meta"><strong>4.71 s</strong> <em data-i18n="hw_p1">Crouch</em></span>
+              </button>
+              <button class="hw-shot" type="button" data-time="5.04">
+                <img loading="lazy" src="assets/media/real_g1_5.04.jpg" alt="5.04 s Takeoff">
+                <span class="hw-shot-meta"><strong>5.04 s</strong> <em data-i18n="hw_p2">Takeoff</em></span>
+              </button>
+              <button class="hw-shot" type="button" data-time="5.32">
+                <img loading="lazy" src="assets/media/real_g1_5.32.jpg" alt="5.32 s Inverted">
+                <span class="hw-shot-meta"><strong>5.32 s</strong> <em data-i18n="hw_p3">Inverted</em></span>
+              </button>
+              <button class="hw-shot" type="button" data-time="5.60">
+                <img loading="lazy" src="assets/media/real_g1_5.60.jpg" alt="5.60 s Landing">
+                <span class="hw-shot-meta"><strong>5.60 s</strong> <em data-i18n="hw_p4">Landing</em></span>
+              </button>
+              <button class="hw-shot" type="button" data-time="6.67">
+                <img loading="lazy" src="assets/media/real_g1_6.67.jpg" alt="6.67 s Recovery">
+                <span class="hw-shot-meta"><strong>6.67 s</strong> <em data-i18n="hw_p5">Recovery</em></span>
+              </button>
+            </div>
+            <p class="hw-note" data-i18n="hw_note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CROSS-EMBODIMENT: Unitree G1 ↔ EngineAI T800                     -->
+    <!-- =================================================================== -->
+    <section class="section" id="embodiments" data-i18n-aria="aria_embodiments" aria-label="Cross-embodiment transfer">
+      <div class="container">
+        <div class="editorial-head">
+          <p class="hero-eyebrow" data-i18n="emb_eyebrow">CROSS-EMBODIMENT</p>
+          <h2 class="editorial-title" data-i18n="emb_title">Same co-design across humanoids.</h2>
+          <p class="editorial-lead" data-i18n-html="emb_lead_html"></p>
+        </div>
+
+        <div class="emb-grid">
+          <article class="emb-card">
+            <div class="emb-media">
+              <video class="emb-video" loop muted playsinline preload="metadata" poster="assets/media/gallery_g1_aerial_flip_cycles_alabaster_poster.webp" aria-label="Unitree G1 running front flip rollout">
+                <source src="assets/media/gallery_g1_aerial_flip_cycles_alabaster_hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'>
+                <source src="assets/media/gallery_g1_aerial_flip_cycles_alabaster.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="emb-body">
+              <div class="emb-top">
+                <h3 class="emb-name">Unitree G1</h3>
+                <span class="model-role-tag" data-i18n="tag_paper_primary">Main Paper + Real Robot</span>
+              </div>
+              <p class="emb-specs mono" data-i18n="emb_g1_specs">29 DoF · 30 bodies · 1.32 m</p>
+              <p class="emb-desc" data-i18n-html="emb_g1_desc_html"></p>
+              <button class="emb-jump-btn" type="button" data-jump-filter="g1" data-i18n="emb_watch_g1">Watch 8 G1 rollouts in gallery ↑</button>
+            </div>
+          </article>
+
+          <article class="emb-card">
+            <div class="emb-media">
+              <video class="emb-video" loop muted playsinline preload="metadata" poster="assets/media/gallery_t800_acrobatic_roll_cycles_alabaster_poster.webp" aria-label="EngineAI T800 running somersault rollout">
+                <source src="assets/media/gallery_t800_acrobatic_roll_cycles_alabaster_hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'>
+                <source src="assets/media/gallery_t800_acrobatic_roll_cycles_alabaster.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="emb-body">
+              <div class="emb-top">
+                <h3 class="emb-name">EngineAI T800</h3>
+                <span class="model-role-tag model-role-tag--ext" data-i18n="tag_ext_showcase">Extended Cross-Embodiment</span>
+              </div>
+              <p class="emb-specs mono" data-i18n="emb_t800_specs">25 DoF · 26 bodies · 1.74 m · 84.9 kg</p>
+              <p class="emb-desc" data-i18n-html="emb_t800_desc_html"></p>
+              <button class="emb-jump-btn" type="button" data-jump-filter="t800" data-i18n="emb_watch_t800">Watch 9 T800 rollouts in gallery ↑</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. LIMITATIONS & SCOPE (Standalone Section)                         -->
+    <!-- =================================================================== -->
+    <section class="section section--subtle" id="limitations" data-i18n-aria="aria_limitations" aria-label="Scope and limitations">
+      <div class="container container--narrow">
+        <div class="editorial-head editorial-head--compact">
+          <p class="hero-eyebrow" data-i18n="lim_eyebrow">LIMITATIONS</p>
+          <h2 class="editorial-title" data-i18n="lim_title">Scope &amp; Boundaries</h2>
+        </div>
+
+        <ul class="scope-list">
+          <li data-i18n-html="lim1_html"></li>
+          <li data-i18n-html="lim2_html"></li>
+          <li data-i18n-html="lim3_html"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. CITATION / BIBTEX (Standalone Closing Section)                   -->
+    <!-- =================================================================== -->
+    <section class="section" id="citation" data-i18n-aria="aria_citation" aria-label="Citation and BibTeX">
+      <div class="container container--narrow">
+        <div class="editorial-head editorial-head--compact">
+          <p class="hero-eyebrow" data-i18n="cit_eyebrow">CITATION</p>
+          <h2 class="editorial-title" data-i18n="cit_title">Cite MimicDuo</h2>
+        </div>
+
+        <div class="bibtex-block">
+          <div class="bibtex-bar">
+            <span class="bibtex-label" data-i18n="bibtex_label">BibTeX</span>
+            <button class="toggle-btn" id="btn-copy-bibtex" type="button" data-i18n="bibtex_copy">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-pre" id="bibtex-content">@misc{jia2026mimicduo,
+  title         = {{MimicDuo}: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes},
+  author        = {Yufei Jia and Zhanxiang Cao and Simiao Wang and Zifan Wang and Meng Li and Heng Zhang and Hanqing Cui and Yue Gao and Mingrui Yu},
+  year          = {2026},
+  eprint        = {2612.45358},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.45358}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand" style="display:inline-flex;align-items:center;gap:8px;">
+        <a class="brand-motphys-link" href="https://www.motphys.com/" target="_blank" rel="noopener" aria-label="Motphys">
+          <svg class="motphys-logo-svg" viewBox="120 180.5 155.6 73.6" width="32" height="15" fill="currentColor" aria-hidden="true">
+            <polygon points="189.56 197.29 160.73 197.29 154.44 205.29 195.82 205.29 189.56 197.29"/>
+            <path d="m178.19,182.76c-1.53-1.96-4.5-1.96-6.04,0l-5.14,6.54h16.28l-5.11-6.53Z"/>
+            <path d="m273.97,247.09l-50.33-64.33c-1.53-1.96-4.5-1.96-6.04,0l-19.8,25.06-4.34,5.47h-45.31l-6.29,8h45.44l-6.29,8h-45.43l-6.29,8h45.44l-6.29,8h-45.44l-1.41,1.79c-1.98,2.52-.19,6.21,3.01,6.21h146.35c3.2,0,4.99-3.68,3.02-6.2Z"/>
+          </svg>
+        </a><i class="brand-sep" aria-hidden="true"></i><svg class="brand-logo-svg" width="24" height="15" viewBox="0 0 56 34" fill="none" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.5 29.5 L17.5 4.5 L30 29.5" stroke="#203E62"/>
+          <path d="M25.5 29.5 L37.5 4.5 L50 29.5" stroke="#6595C5"/>
+        </svg>
+        <span data-i18n="footer_left">Motphys · MimicDuo</span>
+      </span>
+      <span class="footer-links-right">
+        <a href="paper/" data-i18n="footer_paper">Interactive Paper ↗</a>
+        <a href="https://arxiv.org/abs/2612.45358" target="_blank" rel="noopener">arXiv</a>
+        <span class="mono">Unitree G1 · EngineAI T800 · BONES-SEED</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

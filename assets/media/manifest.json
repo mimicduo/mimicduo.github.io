@@ -1,0 +1,1240 @@
+{
+  "schema_version": "3.0",
+  "streaming_standard": {
+    "desktop": "1920x1080 @ 50fps Hero, Launch Film & 8 High-Dynamic Clips / 30fps 9 Gallery Clips — HEVC (hvc1) + H.264 High@L4.2/L4.1 fallback (+faststart, yuv420p)",
+    "mobile": "1280x720 @ 50fps Hero, Launch Film & 8 High-Dynamic Clips / 30fps 9 Gallery Clips — H.264 High@L4.0 (+faststart, yuv420p, HTTP 206 Partial Content)",
+    "renderer": "Blender Cycles physically based studio"
+  },
+  "hero": {
+    "id": "hero",
+    "status": "ready",
+    "version": "humanoid_studio_16s",
+    "duration_s": 16.0,
+    "title": "MimicDuo — Pure-Humanoid Studio Wordmark",
+    "title_zh": "MimicDuo — 纯人形棚拍动态字标",
+    "firstframe_image": "assets/media/hero_mimicduo_humanoid_studio_firstframe_1080p.webp",
+    "endplate_image": "assets/media/hero_mimicduo_humanoid_studio_endplate_4k.webp",
+    "wordmark_image": "assets/media/hero_mimicduo_humanoid_studio_wordmark_4k.webp",
+    "poster_image": "assets/media/hero_mimicduo_humanoid_studio_poster.webp",
+    "wordmark_bbox": [
+      306,
+      816,
+      3536,
+      1351
+    ],
+    "wordmark_crop_bbox": [
+      274,
+      784,
+      3568,
+      1383
+    ],
+    "endplate_size": [
+      3840,
+      2160
+    ],
+    "sources": {
+      "mp4_hevc": "assets/media/hero_mimicduo_humanoid_studio_web_hevc.mp4",
+      "mp4": "assets/media/hero_mimicduo_humanoid_studio_web_h264.mp4",
+      "mp4_mobile": "assets/media/hero_mimicduo_humanoid_studio_mobile.mp4",
+      "poster": "assets/media/hero_mimicduo_humanoid_studio_firstframe_1080p.webp"
+    },
+    "still_sha256": {
+      "firstframe_1080p": "eb0f48ba10dd295d90bbf9bdfc3b2a4b2606d7c30bb1c39120a75f1a9c44aaf7",
+      "poster": "90cd3c2e5a591cbd013ea8ca0944c5b1645edb6f0d86343c9b13043b9c03973d",
+      "endplate_4k": "43ddf50e25e336810aefacccc2e76a5e8107502f8a5dbda9957e040601a289f3",
+      "wordmark_4k": "d9bebf26b6d0276a881363d3ff5a086921345162a62ecaa009b21a563b036bb6"
+    },
+    "stream_metrics": {
+      "mp4_hevc": {
+        "bytes": 25298011,
+        "mb": 24.126,
+        "duration_s": 16.0,
+        "avg_mbps": 12.649,
+        "codec": "hevc",
+        "tag": "hvc1",
+        "resolution": "1920x1080",
+        "fps": "50/1",
+        "sha256": "85afb7156997e113330d51912b7e80d066a3ae6221e9921a675f7c02925a69bc"
+      },
+      "mp4": {
+        "bytes": 29115265,
+        "mb": 27.766,
+        "duration_s": 16.0,
+        "avg_mbps": 14.558,
+        "codec": "h264",
+        "tag": "avc1",
+        "resolution": "1920x1080",
+        "fps": "50/1",
+        "sha256": "313a9a402e7ae32599ec036e30bc1b290b04c680f013191fd032fec72ef0959e"
+      },
+      "mp4_mobile": {
+        "bytes": 12409800,
+        "mb": 11.835,
+        "duration_s": 16.0,
+        "avg_mbps": 6.205,
+        "codec": "h264",
+        "tag": "avc1",
+        "resolution": "1280x720",
+        "fps": "50/1",
+        "sha256": "735dafa3287717d6b570afe6b63175eb40f670995ac3f7207cc870232caa55fb"
+      }
+    },
+    "composition": {
+      "frames": 800,
+      "fps": 50,
+      "total_robots": 1171,
+      "g1_instances": 714,
+      "t800_instances": 457,
+      "g1_templates": 34,
+      "t800_templates": 12,
+      "nameplate_lock_s": 14.2,
+      "hold_duration_s": 1.8,
+      "brand_ink_mimic": "#0F2238",
+      "brand_ink_duo": "#305F91",
+      "source_perimeter_min_rgb": 255,
+      "endplate_perimeter_y": 255.0
+    }
+  },
+  "launch_film": {
+    "id": "launch_film_v5",
+    "status": "ready",
+    "duration_s": 48.0,
+    "has_audio": true,
+    "score_badge": "Original code-synthesized score",
+    "score_badge_zh": "原创代码合成配乐",
+    "title": "MimicDuo — Launch Film",
+    "title_zh": "MimicDuo — 发布影片",
+    "sources": {
+      "mp4_hevc": "assets/media/mimicduo_v5_launch_film_hevc.mp4",
+      "mp4": "assets/media/mimicduo_v5_launch_film_h264.mp4",
+      "mp4_mobile": "assets/media/mimicduo_v5_launch_film_mobile.mp4",
+      "poster": "assets/media/mimicduo_v5_launch_film_poster.webp"
+    },
+    "fallback_poster": "assets/media/hero_mimicduo_humanoid_studio_poster.webp",
+    "chapters": [
+      {
+        "t": 0.0,
+        "label_en": "Opening",
+        "label_zh": "启幕"
+      },
+      {
+        "t": 8.0,
+        "label_en": "1× → 956,915×",
+        "label_zh": "卡时加速比"
+      },
+      {
+        "t": 18.0,
+        "label_en": "MotrixGrad · 0 / 129,514",
+        "label_zh": "引擎 · 全库零跌倒"
+      },
+      {
+        "t": 28.0,
+        "label_en": "DiffSim × Algo",
+        "label_zh": "双核协同"
+      },
+      {
+        "t": 36.0,
+        "label_en": "Studio Nameplate",
+        "label_zh": "棚拍终章"
+      }
+    ],
+    "stream_metrics": {
+      "mp4_hevc": {
+        "bytes": 25485117,
+        "mb": 24.286,
+        "duration_s": 48.0,
+        "avg_mbps": 4.244,
+        "codec": "hevc",
+        "tag": "hvc1",
+        "resolution": "1920x1080",
+        "fps": "50/1",
+        "has_audio": true,
+        "sha256": "c758857f22e01ed4bf60318b13228495b4e7033f2aa3e58cb1520c103ab78c6c"
+      },
+      "mp4": {
+        "bytes": 24405974,
+        "mb": 23.24,
+        "duration_s": 48.0,
+        "avg_mbps": 4.062,
+        "codec": "h264",
+        "tag": "avc1",
+        "resolution": "1920x1080",
+        "fps": "50/1",
+        "has_audio": true,
+        "sha256": "c5b23ae7de2182cd33446b9b097db9c06aa9d82b2d511f58248bc560ca66f1ec"
+      },
+      "mp4_mobile": {
+        "bytes": 10718566,
+        "mb": 10.198,
+        "duration_s": 48.0,
+        "avg_mbps": 1.782,
+        "codec": "h264",
+        "tag": "avc1",
+        "resolution": "1280x720",
+        "fps": "50/1",
+        "has_audio": true,
+        "sha256": "6749db5e214bdd6ec50d835a0cb8f00b958fca83e5d8ac1030a7a11621af2c61"
+      }
+    },
+    "playback_rate": "1.0x real-time (native 50 fps)",
+    "poster_sha256": "252d29d2e8537209f802ac10423fd96d867714f28b07ebeb42ef6e39e64b30ef"
+  },
+  "gallery": [
+    {
+      "id": "gallery_g1_aerial_flip",
+      "status": "ready",
+      "no_hud": true,
+      "label": "Unitree G1 · Running Front Flip",
+      "label_zh": "Unitree G1 · 助跑前空翻",
+      "description": "G1 accelerates into a tucked forward rotation, opens out and bends both knees to land.",
+      "description_zh": "G1 助跑起跳，空中收腿向前翻转，随后展身，屈膝缓冲落地。",
+      "duration_s": 6.18,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "flip_180_R_005__A416",
+      "model": "Unitree G1",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_g1_aerial_flip_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_g1_aerial_flip_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_g1_aerial_flip_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_g1_aerial_flip_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 2136879,
+          "mb": 2.038,
+          "duration_s": 6.18,
+          "avg_mbps": 2.766,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "5f916ed655966111aa5a38c7ea022367971b89091a8a2252527e063d1668806c"
+        },
+        "mp4_hevc": {
+          "bytes": 1071449,
+          "mb": 1.022,
+          "duration_s": 6.18,
+          "avg_mbps": 1.387,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "0677a8507eece78b4d4c672d5afb5e9ae146e076ca3c044c8c32efb6945dd102"
+        },
+        "mp4_mobile": {
+          "bytes": 723168,
+          "mb": 0.69,
+          "duration_s": 6.18,
+          "avg_mbps": 0.936,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "667a615d3df6288b3fa9b1a35784f5700901c74b2f2e58c6069f22567a8b9f9f"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.878509,
+        "mean_mpjpe_mm": 30.959,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "BONES-SEED G1",
+        "simulator": "MotrixGrad",
+        "checkpoint_family": "MimicDuo"
+      },
+      "domain": "whole_body",
+      "robot": "g1"
+    },
+    {
+      "id": "gallery_t800_acrobatic_roll",
+      "status": "ready",
+      "no_hud": true,
+      "label": "EngineAI T800 · Running Somersault",
+      "label_zh": "EngineAI T800 · 助跑空翻",
+      "description": "T800 runs into a tucked somersault and bends both knees to land.",
+      "description_zh": "T800 助跑起跳，团身空翻后屈膝落地。",
+      "duration_s": 6.08,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "flip_180_R_009__A304",
+      "model": "EngineAI T800",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_acrobatic_roll_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_acrobatic_roll_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_acrobatic_roll_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_acrobatic_roll_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 2520867,
+          "mb": 2.404,
+          "duration_s": 6.08,
+          "avg_mbps": 3.317,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "5a46f716f6feaf582d5a332127025702f9c313c37fed5bc3cfbf703d51af93e6"
+        },
+        "mp4_hevc": {
+          "bytes": 1543909,
+          "mb": 1.472,
+          "duration_s": 6.08,
+          "avg_mbps": 2.031,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "0c735f09811daa0ac6011e45891393aa8267b0237aded50a12b72c320321fad5"
+        },
+        "mp4_mobile": {
+          "bytes": 889891,
+          "mb": 0.849,
+          "duration_s": 6.08,
+          "avg_mbps": 1.171,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "81067832b3323f8bf2593bde1d2a7d767ba6c098752e5efe939debb25ff8b9b7"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.844093,
+        "mean_mpjpe_mm": 66.58,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "BONES-T800",
+        "simulator": "MuJoCo Warp 3.11.0",
+        "checkpoint_family": "EngineAI T800 (MimicDuo)"
+      },
+      "domain": "whole_body",
+      "robot": "t800",
+      "frames": 304,
+      "poster_sha256": "535da32029a98b1460f416a8bdb4bd62264efe86540e7a57deabdf9776de2991"
+    },
+    {
+      "id": "gallery_g1_martial_kick",
+      "status": "ready",
+      "no_hud": true,
+      "label": "Unitree G1 · High Side Kick",
+      "label_zh": "Unitree G1 · 高位侧踢",
+      "description": "G1 moves in guard, leans away from the strike and snaps one foot out above hip height.",
+      "description_zh": "G1 保持防守步伐，侧倾躯干，将一腿迅速踢至髋部上方。",
+      "duration_s": 7.2,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "fight1_subject3_seg07",
+      "model": "Unitree G1",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_g1_martial_kick_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_g1_martial_kick_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_g1_martial_kick_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_g1_martial_kick_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 2872546,
+          "mb": 2.739,
+          "duration_s": 7.2,
+          "avg_mbps": 3.192,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "3b4c4033684839c4145d489fe499f6c4adf5a402626d6a3d82edfb3e6df5bf72"
+        },
+        "mp4_hevc": {
+          "bytes": 1812375,
+          "mb": 1.728,
+          "duration_s": 7.2,
+          "avg_mbps": 2.014,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "fe06213971b607c4dfd8cc7b58e48cee79c9bd7447bdf725b1c70d91cb1c2174"
+        },
+        "mp4_mobile": {
+          "bytes": 998789,
+          "mb": 0.953,
+          "duration_s": 7.2,
+          "avg_mbps": 1.11,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "7120c7417c1da6b632239b5fe82c5e0800ae0e7adc61cc7383efa1be93a39431"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.854323,
+        "mean_mpjpe_mm": 37.321,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "LAFAN1",
+        "simulator": "MotrixGrad",
+        "checkpoint_family": "MimicDuo"
+      },
+      "domain": "whole_body",
+      "robot": "g1"
+    },
+    {
+      "id": "gallery_t800_tornado_kick",
+      "status": "ready",
+      "no_hud": true,
+      "label": "EngineAI T800 · Spinning High Kick",
+      "label_zh": "EngineAI T800 · 旋身高踢",
+      "description": "T800 turns on the supporting foot, extends a high kick and returns to guard.",
+      "description_zh": "T800 以支撑脚为轴旋身，高踢后收腿回防。",
+      "duration_s": 7.1,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "fightAndSports1_subject4_seg04",
+      "model": "EngineAI T800",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_tornado_kick_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_tornado_kick_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_tornado_kick_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_tornado_kick_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 3571152,
+          "mb": 3.406,
+          "duration_s": 7.1,
+          "avg_mbps": 4.024,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "aaeeadc42910ffac6666a6275ab01409bd38e88e9be8824db9ba6ce0c2220422"
+        },
+        "mp4_hevc": {
+          "bytes": 2634146,
+          "mb": 2.512,
+          "duration_s": 7.1,
+          "avg_mbps": 2.968,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "2bbb69359d183ad2efffa07236631ce212a9ceb59a6fbab7c155e19440e228a7"
+        },
+        "mp4_mobile": {
+          "bytes": 1275808,
+          "mb": 1.217,
+          "duration_s": 7.1,
+          "avg_mbps": 1.438,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "13e95002924eb3a46d378645cd0b7bb9f9fe066ff3800da3ea54081ef9e96f1d"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.948417,
+        "mean_mpjpe_mm": 20.22,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "LAFAN1",
+        "simulator": "MuJoCo Warp 3.11.0",
+        "checkpoint_family": "EngineAI T800 (MimicDuo)"
+      },
+      "domain": "whole_body",
+      "robot": "t800",
+      "frames": 355,
+      "poster_sha256": "e2c2ef25d1fdcb6aa105275ce3e48305d2dc923356d26af58d7720c82437a091"
+    },
+    {
+      "id": "gallery_g1_parkour_vault",
+      "status": "ready",
+      "no_hud": true,
+      "label": "Unitree G1 · Half-Turn Bounds",
+      "label_zh": "Unitree G1 · 折返转身跳",
+      "description": "Two running jumps reverse G1’s heading in midair. Bent knees absorb each landing.",
+      "description_zh": "G1 连续两次助跑起跳，在空中转身折返，落地时屈膝缓冲。",
+      "duration_s": 7.3,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "jumps1_subject1_seg21",
+      "model": "Unitree G1",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_g1_parkour_vault_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_g1_parkour_vault_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_g1_parkour_vault_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_g1_parkour_vault_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 3095193,
+          "mb": 2.952,
+          "duration_s": 7.3,
+          "avg_mbps": 3.392,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "01dbad18f001342750ae736ebe70e4f27ea3d1bbac1936d6586339505afc1939"
+        },
+        "mp4_hevc": {
+          "bytes": 1789073,
+          "mb": 1.706,
+          "duration_s": 7.3,
+          "avg_mbps": 1.961,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "fb1fc89f1d9f6d8d4d204f11b5a8e5562b5c0b1f5de6e80327a26a057edd946a"
+        },
+        "mp4_mobile": {
+          "bytes": 1093300,
+          "mb": 1.043,
+          "duration_s": 7.3,
+          "avg_mbps": 1.198,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "6854b7c879d9507306cf14fb1f9a2849392906e06db3da33aa51856bd46304bd"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.872937,
+        "mean_mpjpe_mm": 30.198,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "LAFAN1",
+        "simulator": "MotrixGrad",
+        "checkpoint_family": "MimicDuo"
+      },
+      "domain": "whole_body",
+      "robot": "g1"
+    },
+    {
+      "id": "gallery_t800_parkour_sprint",
+      "status": "ready",
+      "no_hud": true,
+      "label": "EngineAI T800 · Aerial Flying Jump-Kick",
+      "label_zh": "EngineAI T800 · 腾空飞踢",
+      "description": "T800 changes direction, drives off the floor and kicks with both feet airborne.",
+      "description_zh": "T800 变向蹬地，双脚腾空，在空中踢腿。",
+      "duration_s": 7.2,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "fightAndSports1_subject4_seg02",
+      "model": "EngineAI T800",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_parkour_sprint_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_parkour_sprint_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_parkour_sprint_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_parkour_sprint_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 3340180,
+          "mb": 3.185,
+          "duration_s": 7.2,
+          "avg_mbps": 3.711,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "1f68f08e5a0c237bf7fe206cdb1dc8bc738b9c9122138921988aa8d5bcd13ae2"
+        },
+        "mp4_hevc": {
+          "bytes": 2167753,
+          "mb": 2.067,
+          "duration_s": 7.2,
+          "avg_mbps": 2.409,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "8ced54abe1e689d5a6d02861725702d400b0d19df76f3b8811f7ea0472837823"
+        },
+        "mp4_mobile": {
+          "bytes": 1156051,
+          "mb": 1.102,
+          "duration_s": 7.2,
+          "avg_mbps": 1.285,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "aa65d5d71bc4260a5294f11951b509e63cd8932b03d35e218bd1756e5a7a3c39"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.869092,
+        "mean_mpjpe_mm": 28.714,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "LAFAN1",
+        "simulator": "MuJoCo Warp 3.11.0",
+        "checkpoint_family": "EngineAI T800 (MimicDuo)"
+      },
+      "domain": "whole_body",
+      "robot": "t800",
+      "frames": 360,
+      "poster_sha256": "e58997414797c72f9839f6f539d44ac8a81e1222d693218da3a25c4b0b7e398e"
+    },
+    {
+      "id": "gallery_g1_breakdance",
+      "status": "ready",
+      "no_hud": true,
+      "label": "Unitree G1 · Breakdance Spin",
+      "label_zh": "Unitree G1 · 街舞旋身",
+      "description": "G1 punctuates quick changes of footwork with a tight spin and sharp arm accents.",
+      "description_zh": "G1 用快速换步衔接紧凑旋身，双臂随节拍利落地摆动。",
+      "duration_s": 7.6,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "dance__DAN_breakdance",
+      "model": "Unitree G1",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_g1_breakdance_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_g1_breakdance_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_g1_breakdance_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_g1_breakdance_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 3386577,
+          "mb": 3.23,
+          "duration_s": 7.6,
+          "avg_mbps": 3.565,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "4041ad59022ed39d4da90fd000a23ac9e9cc3fe6d967f8df4923ded547772951"
+        },
+        "mp4_hevc": {
+          "bytes": 2296138,
+          "mb": 2.19,
+          "duration_s": 7.6,
+          "avg_mbps": 2.417,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "5ee924f52454037bcd06654d732d3c916a807640e72adbb0165c3c6ffdc4b043"
+        },
+        "mp4_mobile": {
+          "bytes": 1277940,
+          "mb": 1.219,
+          "duration_s": 7.6,
+          "avg_mbps": 1.345,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "c26a37c12ac4efc37846eec2241e93190de3ea77280caade9eccd3cf3cd2f35a"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.699102,
+        "mean_mpjpe_mm": 43.918,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "MotionDecode-228",
+        "simulator": "MotrixGrad",
+        "checkpoint_family": "MimicDuo"
+      },
+      "domain": "whole_body",
+      "robot": "g1"
+    },
+    {
+      "id": "gallery_t800_stylized_art",
+      "status": "ready",
+      "no_hud": true,
+      "label": "EngineAI T800 · Expressive Pirouette",
+      "label_zh": "EngineAI T800 · 展臂旋转",
+      "description": "T800 opens both arms and draws one knee up through a pair of turns.",
+      "description_zh": "T800 舒展双臂，提膝连转两圈。",
+      "duration_s": 7.3,
+      "fps": 50,
+      "resolution": "1920x1080",
+      "source_clip": "dance_pirouette_001__A466",
+      "model": "EngineAI T800",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_stylized_art_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_stylized_art_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_stylized_art_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_stylized_art_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4": {
+          "bytes": 2933916,
+          "mb": 2.798,
+          "duration_s": 7.3,
+          "avg_mbps": 3.215,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "4020fa8c613306a745af96766b3cf5af4017eea953e98328a7f5caba4eda6ad4"
+        },
+        "mp4_hevc": {
+          "bytes": 4684104,
+          "mb": 4.467,
+          "duration_s": 7.3,
+          "avg_mbps": 5.133,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "50/1",
+          "sha256": "51c7699ec199b0d48909d6ce547d44c860077ee9f0b724810fdceb0aa1a19bc0"
+        },
+        "mp4_mobile": {
+          "bytes": 1059660,
+          "mb": 1.011,
+          "duration_s": 7.3,
+          "avg_mbps": 1.161,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "50/1",
+          "sha256": "ad94d30242c5bb362749d55714b7d2d0dbec0ab3af9a3653745f7c8691bd818f"
+        }
+      },
+      "rollout": {
+        "norm_return": 0.901133,
+        "mean_mpjpe_mm": 31.078,
+        "strict_success": true,
+        "falls": 0,
+        "dataset": "BONES-T800",
+        "simulator": "MuJoCo Warp 3.11.0",
+        "checkpoint_family": "EngineAI T800 (MimicDuo)"
+      },
+      "domain": "whole_body",
+      "robot": "t800",
+      "frames": 365,
+      "poster_sha256": "dbbabeef44e04eb6d6341dd9102787899aea03dda25afbc76efea5e16a5cc8df"
+    },
+    {
+      "id": "gallery_g1_fight",
+      "status": "ready",
+      "no_hud": true,
+      "label": "Unitree G1 · Martial Arts",
+      "label_zh": "Unitree G1 · 格斗动作",
+      "sources": {
+        "mp4_hevc": "assets/media/v3_fight_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/v3_fight_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/v3_fight_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/v3_fight_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "0addf0843637ef1311259a19a594170d005c675d44c11d395bb16eecc8a4d0ff",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2443503,
+          "mb": 2.33,
+          "duration_s": 12.0,
+          "avg_mbps": 1.629,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "4547f026df7beb2612edf0a9f63d36104a854e9729e9926b37eb0a09adc90aea"
+        },
+        "mp4": {
+          "bytes": 3005878,
+          "mb": 2.867,
+          "duration_s": 12.0,
+          "avg_mbps": 2.004,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "845b6f3252ce46c401944d1774cd87ac1c3c60f52d84fa123ec619d1901dc245"
+        },
+        "mp4_mobile": {
+          "bytes": 1468857,
+          "mb": 1.401,
+          "duration_s": 12.0,
+          "avg_mbps": 0.979,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "661a4a14620c45a5157e5ed17c1fdefad8d1944eb200eddfff5d1a14f3f31e1f"
+        }
+      },
+      "domain": "whole_body",
+      "robot": "g1"
+    },
+    {
+      "id": "gallery_t800_fight",
+      "status": "ready",
+      "domain": "whole_body",
+      "no_hud": true,
+      "robot": "t800",
+      "source_clip": "fight1_subject2_seg06",
+      "label": "EngineAI T800 · Martial Arts",
+      "label_zh": "EngineAI T800 · 格斗攻防",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_fight_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_fight_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_fight_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_fight_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "860b5c5425afa81005526fa7c6f47f324406fc73937b7a8fd6aca9749d336951",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2043806,
+          "mb": 1.949,
+          "duration_s": 10.0,
+          "avg_mbps": 1.635,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "c260b08b645e8d684e60a55d97ad442c8c15025eda93364ef6369bac96fb43c7"
+        },
+        "mp4": {
+          "bytes": 2506455,
+          "mb": 2.39,
+          "duration_s": 10.0,
+          "avg_mbps": 2.005,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "7650fd94e987147a516a0bc94733751e025e4eca988a752d7427437fdcd07c5e"
+        },
+        "mp4_mobile": {
+          "bytes": 1244444,
+          "mb": 1.187,
+          "duration_s": 10.0,
+          "avg_mbps": 0.996,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "621b06041e02c70b1c55f50063a8241843745441f1d1cc76eef32c54107fa44b"
+        }
+      }
+    },
+    {
+      "id": "gallery_g1_sports_burst",
+      "status": "ready",
+      "domain": "whole_body",
+      "no_hud": true,
+      "robot": "g1",
+      "source_clip": "fightAndSports1_subject4.npz",
+      "label": "Unitree G1 · Athletic Burst",
+      "label_zh": "Unitree G1 · 竞技步伐与爆发",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_g1_sports_burst_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_g1_sports_burst_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_g1_sports_burst_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_g1_sports_burst_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "32dc8d5f996d68238680e5cb89d76df40126c7e7a3a2d3212acb867789fb1bca",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2032576,
+          "mb": 1.938,
+          "duration_s": 10.0,
+          "avg_mbps": 1.626,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "b4f094417451f713ebe923a4b0b18049dea70f16f104f7d048719d5956e3a105"
+        },
+        "mp4": {
+          "bytes": 2468200,
+          "mb": 2.354,
+          "duration_s": 10.0,
+          "avg_mbps": 1.975,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "ffac9a115a562d93a35bf908545adb5aea3bf3642e0db0c9f906c2b74c01488a"
+        },
+        "mp4_mobile": {
+          "bytes": 1214635,
+          "mb": 1.158,
+          "duration_s": 10.0,
+          "avg_mbps": 0.972,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "2ae39e984525f636bd589812638971536e47c09e6e758a39fac9c36b171f4bd1"
+        }
+      }
+    },
+    {
+      "id": "gallery_t800_hiphop",
+      "status": "ready",
+      "domain": "whole_body",
+      "no_hud": true,
+      "robot": "t800",
+      "source_clip": "dance_hiphop_bounce_180_R_fast_001__A320",
+      "label": "EngineAI T800 · Hip-Hop 180° Bounce",
+      "label_zh": "EngineAI T800 · 180° 街舞律动",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_hiphop_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_hiphop_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_hiphop_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_hiphop_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "dbbff357bf39dcd386a2a542cd734c60eb54a8d64eb6648505aaedf7e897fc00",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 1034129,
+          "mb": 0.986,
+          "duration_s": 5.03,
+          "avg_mbps": 1.644,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "3c8b9f7a7a673c7a7653694afbf0756b4bdea0cac19f6e8a10c24684822c73e2"
+        },
+        "mp4": {
+          "bytes": 1238895,
+          "mb": 1.182,
+          "duration_s": 5.03,
+          "avg_mbps": 1.969,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "361255ecc013f4f345dd4f6fd50b57f0570e9b4e956cfaec881d2f401c2c670a"
+        },
+        "mp4_mobile": {
+          "bytes": 616414,
+          "mb": 0.588,
+          "duration_s": 5.03,
+          "avg_mbps": 0.98,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "65b2b662db8922d0eb878f1f84392f7b149516b483f23823caa25a37f746a94f"
+        }
+      }
+    },
+    {
+      "id": "gallery_g1_dance_expressive",
+      "status": "ready",
+      "domain": "whole_body",
+      "no_hud": true,
+      "robot": "g1",
+      "source_clip": "dance2_subject2.npz",
+      "label": "Unitree G1 · Expressive Dance",
+      "label_zh": "Unitree G1 · 表现力舞步",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_g1_dance_expressive_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_g1_dance_expressive_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_g1_dance_expressive_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_g1_dance_expressive_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "be9a27c3ad8212ed238eac1882d3e98f6c345395498d8bdcdc9f9dade7360ac2",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2039374,
+          "mb": 1.945,
+          "duration_s": 10.0,
+          "avg_mbps": 1.631,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "95317ac704f539fc63c8b0f5855391ea7f51ec441eb34c85ce338b79a575d644"
+        },
+        "mp4": {
+          "bytes": 2476164,
+          "mb": 2.361,
+          "duration_s": 10.0,
+          "avg_mbps": 1.981,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "6edf29bb27b4c98fabfabee9eb4a99aae1babfa476c102d8df5e1e28ee409907"
+        },
+        "mp4_mobile": {
+          "bytes": 1218243,
+          "mb": 1.162,
+          "duration_s": 10.0,
+          "avg_mbps": 0.975,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "e8dda4724de08ce10895f29f1e1a5dd5986de8c3122b52d0bb7bfa2236c31c43"
+        }
+      }
+    },
+    {
+      "id": "gallery_t800_getup",
+      "status": "ready",
+      "no_hud": true,
+      "label": "EngineAI T800 · Fall Recovery",
+      "label_zh": "EngineAI T800 · 倒地起身",
+      "sources": {
+        "mp4_hevc": "assets/media/v5_t800_getup_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/v5_t800_getup_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/v5_t800_getup_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/v5_t800_getup_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "02fe7d2bf6d0b3397c6b942ab7a785fc1debd986441dd2b444065bbee3b81497",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2067664,
+          "mb": 1.972,
+          "duration_s": 10.0,
+          "avg_mbps": 1.654,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "0df00215ae22a9f71f002d8800f42fb8f141326ae9ddb6e752f019165373cd96"
+        },
+        "mp4": {
+          "bytes": 2502955,
+          "mb": 2.387,
+          "duration_s": 10.0,
+          "avg_mbps": 2.002,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "fd913cddace7976e1e9b9772760577c274715a9d300730639857bf6d5ede8e4b"
+        },
+        "mp4_mobile": {
+          "bytes": 1249230,
+          "mb": 1.191,
+          "duration_s": 10.0,
+          "avg_mbps": 0.999,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "7856182db1e1d2fd639c115140ce84d6e3650dc6eea6eef12845daf9708f5833"
+        }
+      },
+      "domain": "whole_body",
+      "robot": "t800"
+    },
+    {
+      "id": "gallery_g1_getup",
+      "status": "ready",
+      "no_hud": true,
+      "label": "Unitree G1 · Fall Recovery",
+      "label_zh": "Unitree G1 · 倒地起身",
+      "sources": {
+        "mp4_hevc": "assets/media/v3_getup_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/v3_getup_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/v3_getup_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/v3_getup_cycles_alabaster_poster.webp"
+      },
+      "poster_sha256": "19f95fab627afaaaf6eee2d7c02b4159133e30fb29ae728bac816e0d74d8379c",
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2382344,
+          "mb": 2.272,
+          "duration_s": 12.0,
+          "avg_mbps": 1.588,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "4b952268b4779b3168cfed2941c111a2da560a21f110b83ca7d99db39bb24c6a"
+        },
+        "mp4": {
+          "bytes": 2901171,
+          "mb": 2.767,
+          "duration_s": 12.0,
+          "avg_mbps": 1.934,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1",
+          "sha256": "07a1d4578e3e61d386b0c580ad3c79f046335c1ef8e675f1c8771ab5f3d65147"
+        },
+        "mp4_mobile": {
+          "bytes": 1419296,
+          "mb": 1.354,
+          "duration_s": 12.0,
+          "avg_mbps": 0.946,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1",
+          "sha256": "0586912538b3cb59d73a8287e0d6d88f535c788e2131aca3ef273385901a1f51"
+        }
+      },
+      "domain": "whole_body",
+      "robot": "g1"
+    },
+    {
+      "id": "gallery_t800_dance",
+      "status": "ready",
+      "label": "EngineAI T800 · Dance Turns",
+      "label_zh": "EngineAI T800 · 旋转舞步",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_dance_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_dance_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_dance_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_dance_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2026162,
+          "mb": 1.932,
+          "duration_s": 10.0,
+          "avg_mbps": 1.621,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1"
+        },
+        "mp4": {
+          "bytes": 2448752,
+          "mb": 2.335,
+          "duration_s": 10.0,
+          "avg_mbps": 1.959,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1"
+        },
+        "mp4_mobile": {
+          "bytes": 1209130,
+          "mb": 1.153,
+          "duration_s": 10.0,
+          "avg_mbps": 0.967,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1"
+        }
+      },
+      "domain": "whole_body",
+      "robot": "t800"
+    },
+    {
+      "id": "gallery_t800_jumps",
+      "status": "ready",
+      "label": "EngineAI T800 · Turn & Jump",
+      "label_zh": "EngineAI T800 · 转身与跳跃",
+      "sources": {
+        "mp4_hevc": "assets/media/gallery_t800_jumps_cycles_alabaster_hevc.mp4",
+        "mp4": "assets/media/gallery_t800_jumps_cycles_alabaster.mp4",
+        "mp4_mobile": "assets/media/gallery_t800_jumps_cycles_alabaster_mobile.mp4",
+        "poster": "assets/media/gallery_t800_jumps_cycles_alabaster_poster.webp"
+      },
+      "stream_metrics": {
+        "mp4_hevc": {
+          "bytes": 2035685,
+          "mb": 1.941,
+          "duration_s": 10.0,
+          "avg_mbps": 1.629,
+          "codec": "hevc",
+          "tag": "hvc1",
+          "resolution": "1920x1080",
+          "fps": "30/1"
+        },
+        "mp4": {
+          "bytes": 2485661,
+          "mb": 2.371,
+          "duration_s": 10.0,
+          "avg_mbps": 1.989,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1920x1080",
+          "fps": "30/1"
+        },
+        "mp4_mobile": {
+          "bytes": 1216845,
+          "mb": 1.16,
+          "duration_s": 10.0,
+          "avg_mbps": 0.973,
+          "codec": "h264",
+          "tag": "avc1",
+          "resolution": "1280x720",
+          "fps": "30/1"
+        }
+      },
+      "domain": "whole_body",
+      "robot": "t800"
+    }
+  ],
+  "embodiments": {
+    "unitree_g1": {
+      "name": "Unitree G1",
+      "dof": 29,
+      "bodies": 30,
+      "contact_pts": 72,
+      "height_m": 1.32,
+      "dof_breakdown": [
+        {
+          "label": "Legs",
+          "label_zh": "下肢",
+          "dof": 12,
+          "color": "#005AB5"
+        },
+        {
+          "label": "Waist",
+          "label_zh": "腰部",
+          "dof": 3,
+          "color": "#4D9EF0"
+        },
+        {
+          "label": "Arms",
+          "label_zh": "双臂",
+          "dof": 14,
+          "color": "#1E293B"
+        }
+      ],
+      "status": "verified"
+    },
+    "engineai_t800": {
+      "name": "EngineAI T800",
+      "dof": 25,
+      "mobile_bodies": 26,
+      "contact_pts": 132,
+      "height_m": 1.74,
+      "mass_kg": 84.92,
+      "pelvis_height_m": 1.02,
+      "corpus": "BONES-T800 (129,300 clean clips)",
+      "dof_breakdown": [
+        {
+          "label": "Legs",
+          "label_zh": "下肢",
+          "dof": 12,
+          "color": "#334155"
+        },
+        {
+          "label": "Waist",
+          "label_zh": "腰部",
+          "dof": 1,
+          "color": "#64748B"
+        },
+        {
+          "label": "Arms",
+          "label_zh": "双臂",
+          "dof": 10,
+          "color": "#94A3B8"
+        },
+        {
+          "label": "Head",
+          "label_zh": "头部",
+          "dof": 2,
+          "color": "#CBD5E1"
+        }
+      ],
+      "status": "verified"
+    }
+  }
+}
