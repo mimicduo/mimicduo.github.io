@@ -107,7 +107,7 @@
       eng_eyebrow: "DIFFERENTIABLE PHYSICS ENGINE",
       eng_title: "MotrixGrad: Exact physics across CUDA, ROCm & Metal.",
       eng_lead_html:
-        'Two-horizon training without a world model demands fast forward rollouts and compact backward memory on a single GPU. Building on <a class="inline-ext-link" href="https://motrixsim.motphys.com/" target="_blank" rel="noopener"><strong>MotrixSim</strong></a>, we specialize <strong>MotrixGrad</strong> to a fixed humanoid topology and implement native solvers across <strong>NVIDIA CUDA</strong>, <strong>AMD ROCm/HIP</strong>, and <strong>Apple Metal + MLX</strong>.',
+        'Two-horizon training without a world model demands fast forward rollouts and compact backward memory on a single GPU. Building on <a class="inline-ext-link" href="https://motrixsim.motphys.com/" target="_blank" rel="noopener"><strong>MotrixSim</strong></a>, we specialize <strong>MotrixGrad</strong> to a fixed humanoid topology and implement native solvers across <strong>NVIDIA CUDA</strong>, <strong>AMD ROCm/HIP</strong>, and <strong>Apple Metal</strong>.',
       eng_p1_kicker: "01 · Coupled Dynamics",
       eng_p1_title: "Discrete impulse balance",
       eng_p1_body_html:
@@ -312,7 +312,7 @@
       eng_eyebrow: "可微物理引擎",
       eng_title: "MotrixGrad：原生支持 CUDA、ROCm 与 Metal 的可微物理引擎。",
       eng_lead_html:
-        '无世界模型的双视界训练要求单卡同时具备高速前向筛查与极低反向显存。基于 <a class="inline-ext-link" href="https://motrixsim.motphys.com/" target="_blank" rel="noopener"><strong>MotrixSim</strong></a> 的动力学公式，我们将 <strong>MotrixGrad</strong> 特化到固定人形拓扑，并原生实现于 <strong>NVIDIA CUDA</strong>、<strong>AMD ROCm/HIP</strong> 与 <strong>Apple Metal + MLX</strong> 三大计算平台。',
+        '无世界模型的双视界训练要求单卡同时具备高速前向筛查与极低反向显存。基于 <a class="inline-ext-link" href="https://motrixsim.motphys.com/" target="_blank" rel="noopener"><strong>MotrixSim</strong></a> 的动力学公式，我们将 <strong>MotrixGrad</strong> 特化到固定人形拓扑，并原生实现于 <strong>NVIDIA CUDA</strong>、<strong>AMD ROCm/HIP</strong> 与 <strong>Apple Metal</strong> 三大计算平台。',
       eng_p1_kicker: "01 · 耦合动力学",
       eng_p1_title: "离散冲量平衡求解",
       eng_p1_body_html:
